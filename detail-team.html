@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Durava | Liga Anak Indonesia</title>
+    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/styles/style.css" />
+    <!-- material tailwind css -->
+    <link href="https://cdn.jsdelivr.net/npm/@material-tailwind/html@1.0.6/dist/material-tailwind.min.css"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#EC1C24",
+                        secondary: "#EC1C24",
+                    },
+                },
+                container: {
+                    // you can configure the container to be centered
+                    center: true,
+
+                    // or have default horizontal padding
+                    // padding: "4rem",
+
+                    // default breakpoints but with 40px removed
+                    screens: {
+                        sm: "600px",
+                        md: "728px",
+                        lg: "984px",
+                        xl: "1240px",
+                        "2xl": "1240px",
+                    },
+                },
+                extend: {
+                    fontFamily: {
+                        sans: ["Space Grotesk", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        .client {
+            box-shadow: -1px 40px 57px -6px rgba(245, 192, 132, 0.39);
+            -webkit-box-shadow: -1px 40px 57px -6px rgba(245, 192, 132, 0.39);
+            -moz-box-shadow: -1px 40px 57px -6px rgba(245, 192, 132, 0.39);
+        }
+
+        .navbar {
+            @media screen and (max-width: 1023px) {
+                top: 5rem;
+                padding: 24px;
+                margin-left: -20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition duration-300 ease-in-out">
+    <!-- Navbar -->
+    <section class="flex w-full justify-center justify-center px-4 h-auto fixed z-40">
+        <nav
+            class="container py-2 md:py-4 pl-8 pr-4 drop-shadow-2xl mx-4 mx-auto mx-4 mt-4 md:mt-8 flex items-center justify-between w-full bg-white bg-white rounded-full">
+            <button id="menu-toggle" class="lg:hidden">
+                <span class="text-3xl">&#9776;</span>
+            </button>
+            <ul id="menu"
+                class="navbar hidden lg:flex gap-4 xl:gap-8 ml-[-2rem] lg:ml-[0rem] rounded-xl text-lg items-center justify-around bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+                <li class="mb-3 lg:mb-0">
+                    <a href="index.html"
+                        class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">HOME</a>
+                </li>
+                <li class="mb-3 lg:mb-0">
+                    <a href="event.html"
+                        class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">EVENT</a>
+                </li>
+                <li class="mb-3 lg:mb-0">
+                    <a href="team.html"
+                        class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">TEAM</a>
+                </li>
+                <li class="mb-3 lg:mb-0">
+                    <a href="player.html"
+                        class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">PLAYER</a>
+                </li>
+                <li class="mb-3 lg:mb-0 block lg:hidden">
+                    <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">NEWS</a>
+                </li>
+                <li class="mb-3 lg:mb-0 block lg:hidden">
+                    <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">GALLERY</a>
+                </li>
+                <li class="mb-3 lg:mb-0 block lg:hidden">
+                    <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">CONTACT</a>
+                </li>
+            </ul>
+
+            <div class="hidden lg:flex flex-[0.2]">
+                <img src="./assets/images/logo.svg" class=" dark:hidden w-24 top-[-15px] absolute" alt="" srcset="" />
+                
+            </div>
+
+            <div id="menu"
+                class="navbar hidden lg:flex gap-4 xl:gap-8 text-lg items-center justify-end bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+                <ul id="menu"
+                    class="navbar hidden lg:flex gap-4 xl:gap-8 text-lg items-center justify-center bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+                    <li class="mb-3 lg:mb-0">
+                        <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">NEWS</a>
+                    </li>
+                    <li class="mb-3 lg:mb-0">
+                        <a href="#"
+                            class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">GALLERY</a>
+                    </li>
+                    <li class="mb-3 lg:mb-0">
+                        <a href="#"
+                            class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">CONTACT</a>
+                    </li>
+                </ul>
+
+                <button
+                    class="flex gap-4 items-center text-white py-3 px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-base">
+                    <span class="text-white text-sm md:text-base">Login</span>
+                </button>
+            </div>
+            <img src="./assets/images/logo.svg" class="block lg:hidden w-8 object-cover" alt="" srcset="" />
+        </nav>
+    </section>
+
+    <!-- Heading Section -->
+    <section
+        class="py-16 md:py-32 px-2 md:px-4 relative w-full bg-cover bg-center h-[350px] md:h-[400px] flex items-center justify-center"
+        style="background-image: url('assets/images/background-player.jpeg')">
+        <!-- Overlay untuk efek redup -->
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+        <div class="flex flex-col gap-3 items-start z-10 mt-28 container px-4">
+            <div class="text-3xl lg:text-4xl text-white font-semibold">
+                Detail Team
+            </div>
+            <div class="text-sm md:text-base text-secondary">
+                Home / Team / Detail Team
+            </div>
+        </div>
+    </section>
+
+    <!-- hero section -->
+    <section class="pb-14 lg:pb-20 px-4 bg-slate-950">
+        <div class="container flex flex-col lg:flex-row gap-7">
+            <div
+                class="group relative flex flex-col flex-shrink-0 w-full h-full lg:w-[384px] lg:h-[384px] p-10 bg-slate-900 rounded-xl overflow-visible transition-all cursor-pointer hover:shadow-md">
+                <div class="flex justify-center items-center w-full h-full">
+                    <img src="assets/images/flag-1.png" alt="Player"
+                        class="w-56 h-56 md:w-60 md:h-60 object-cover rounded-full border-4 border-transparent" />
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-5 w-full">
+                <h3 class="text-4xl font-medium text-gray-100 lg:max-w-md">
+                    BEAVERS FC
+                </h3>
+
+                <div class="flex flex-col items-start text-slate-200 text-sm gap-1">
+                    <p>BEAVERS FC Team adalah tim Sepak Bola profesional yang berdiri pada tahun 2015. Berbasis di Jakarta,
+                        tim ini dikenal dengan gaya permainan cepat dan strategis. BEAVERS FC telah memenangkan berbagai
+                        kejuaraan regional dan nasional, termasuk Liga Sepak Bola Indonesia.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex items-center gap-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_4980_3500)">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M2.62563 0.00683594C1.94364 0.00683594 1.28959 0.277754 0.807353 0.75999C0.325118 1.24223 0.0541992 1.89627 0.0541992 2.57827V16.2926C0.0541992 16.9745 0.325118 17.6286 0.807353 18.1108C1.28959 18.5931 1.94364 18.8639 2.62563 18.8639H9.36456C9.04747 17.8072 9.21015 16.6103 9.85262 15.6972H4.92171C4.64182 15.6972 4.41494 15.4703 4.41494 15.1904C4.41494 12.3916 6.68386 10.1226 9.48272 10.1226C11.4344 10.1226 13.1284 11.2259 13.9751 12.8428C14.0324 12.7081 14.0782 12.567 14.111 12.4208L14.1502 12.2418C14.6744 9.84717 17.0535 8.98229 18.9114 9.65758V2.57827C18.9114 1.89627 18.6404 1.24223 18.1581 0.75999C17.6759 0.277754 17.0219 0.00683594 16.3399 0.00683594H2.62563ZM9.48272 8.61067C11.162 8.61067 12.5234 7.24932 12.5234 5.56999C12.5234 3.89067 11.162 2.52932 9.48272 2.52932C7.80341 2.52932 6.44204 3.89067 6.44204 5.56999C6.44204 7.24932 7.80341 8.61067 9.48272 8.61067ZM16.2435 12.7C16.5695 11.211 18.6897 11.2018 19.0286 12.6879L19.0454 12.762L19.0456 12.7626C19.0571 12.8134 19.0677 12.8607 19.0794 12.9098C19.502 14.7096 20.9584 16.0848 22.7817 16.402C24.3335 16.672 24.3335 18.8994 22.7817 19.1694C20.9488 19.4883 19.4864 20.8765 19.0727 22.6906L19.0286 22.8836C18.6897 24.3697 16.5695 24.3604 16.2435 22.8714L16.2072 22.7056C15.8087 20.8849 14.3481 19.486 12.5117 19.1667C10.9631 18.8972 10.9631 16.6742 12.5117 16.4048C14.3417 16.0864 15.7985 14.6963 16.203 12.8847L16.23 12.7621L16.2435 12.7Z"
+                                    fill="#94A3B8" />
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_4980_3500">
+                                    <rect width="24" height="24" fill="white" />
+                                </clipPath>
+                            </defs>
+                        </svg>
+
+                        <div class="flex flex-col">
+                            <div class="text-slate-400 text-sm md:text-base">
+                                Coach
+                            </div>
+                            <div class="text-white text-xs sm:text-sm md:text-base">
+                                Ashari Agustiawan
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_4980_3500)">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M2.62563 0.00683594C1.94364 0.00683594 1.28959 0.277754 0.807353 0.75999C0.325118 1.24223 0.0541992 1.89627 0.0541992 2.57827V16.2926C0.0541992 16.9745 0.325118 17.6286 0.807353 18.1108C1.28959 18.5931 1.94364 18.8639 2.62563 18.8639H9.36456C9.04747 17.8072 9.21015 16.6103 9.85262 15.6972H4.92171C4.64182 15.6972 4.41494 15.4703 4.41494 15.1904C4.41494 12.3916 6.68386 10.1226 9.48272 10.1226C11.4344 10.1226 13.1284 11.2259 13.9751 12.8428C14.0324 12.7081 14.0782 12.567 14.111 12.4208L14.1502 12.2418C14.6744 9.84717 17.0535 8.98229 18.9114 9.65758V2.57827C18.9114 1.89627 18.6404 1.24223 18.1581 0.75999C17.6759 0.277754 17.0219 0.00683594 16.3399 0.00683594H2.62563ZM9.48272 8.61067C11.162 8.61067 12.5234 7.24932 12.5234 5.56999C12.5234 3.89067 11.162 2.52932 9.48272 2.52932C7.80341 2.52932 6.44204 3.89067 6.44204 5.56999C6.44204 7.24932 7.80341 8.61067 9.48272 8.61067ZM16.2435 12.7C16.5695 11.211 18.6897 11.2018 19.0286 12.6879L19.0454 12.762L19.0456 12.7626C19.0571 12.8134 19.0677 12.8607 19.0794 12.9098C19.502 14.7096 20.9584 16.0848 22.7817 16.402C24.3335 16.672 24.3335 18.8994 22.7817 19.1694C20.9488 19.4883 19.4864 20.8765 19.0727 22.6906L19.0286 22.8836C18.6897 24.3697 16.5695 24.3604 16.2435 22.8714L16.2072 22.7056C15.8087 20.8849 14.3481 19.486 12.5117 19.1667C10.9631 18.8972 10.9631 16.6742 12.5117 16.4048C14.3417 16.0864 15.7985 14.6963 16.203 12.8847L16.23 12.7621L16.2435 12.7Z"
+                                    fill="#94A3B8" />
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_4980_3500">
+                                    <rect width="24" height="24" fill="white" />
+                                </clipPath>
+                            </defs>
+                        </svg>
+
+                        <div class="flex flex-col">
+                            <div class="text-slate-400 text-sm md:text-base">Tanggal Berdiri</div>
+                            <div class="text-white text-xs sm:text-sm md:text-base line-clamp-1">
+                                20 Apr 2012
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_4980_2243)">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M12.0001 -0.0012207C16.4941 -0.0012207 20.2391 3.74374 20.2391 8.23781C20.2391 9.70454 19.7349 11.151 19.0303 12.4616C18.323 13.7773 17.3867 15.0057 16.4564 16.0516C15.5244 17.0995 14.5827 17.9817 13.849 18.605C13.4825 18.9163 13.1617 19.1683 12.9144 19.3468C12.7923 19.4349 12.6779 19.5124 12.5791 19.5717C12.531 19.6005 12.4724 19.6337 12.4101 19.6625C12.3791 19.6768 12.3345 19.696 12.2813 19.7129C12.2394 19.7263 12.1348 19.7577 12.0001 19.7577C11.8642 19.7577 11.7587 19.7258 11.7167 19.7123C11.6632 19.6949 11.6184 19.6756 11.5874 19.6612C11.525 19.632 11.4663 19.5986 11.4183 19.5695C11.3195 19.5096 11.2052 19.4315 11.0831 19.3427C10.836 19.163 10.5153 18.9093 10.149 18.5959C9.41567 17.9688 8.47439 17.082 7.54283 16.0313C6.61312 14.9827 5.67726 13.7532 4.97015 12.4406C4.26607 11.1336 3.76106 9.69304 3.76106 8.23781C3.76106 3.74374 7.50602 -0.0012207 12.0001 -0.0012207ZM12.0001 10.6984C10.6411 10.6984 9.53946 9.59678 9.53946 8.23781C9.53946 6.87885 10.6411 5.77718 12.0001 5.77718C13.3591 5.77718 14.4607 6.87885 14.4607 8.23781C14.4607 9.59678 13.3591 10.6984 12.0001 10.6984ZM17.313 17.411C17.6293 17.0554 17.9457 16.6829 18.2563 16.2959H20.5588C20.9017 16.2959 21.2116 16.5003 21.3467 16.8154L23.9142 22.8065C24.0277 23.0714 24.0006 23.3755 23.842 23.616C23.6834 23.8565 23.4145 24.0012 23.1265 24.0012H0.873746C0.585625 24.0012 0.316777 23.8565 0.158169 23.616C-0.000439689 23.3755 -0.0275883 23.0714 0.0859093 22.8065L2.65351 16.8154C2.78858 16.5003 3.09847 16.2959 3.44137 16.2959H5.76479C6.06834 16.6739 6.37734 17.0382 6.68606 17.3863C7.82011 18.6655 8.9662 19.7453 9.85843 20.5082C10.3042 20.8895 10.6927 21.1968 10.9903 21.4132C11.1376 21.5203 11.2728 21.6125 11.3873 21.6818C11.4432 21.7157 11.5083 21.7528 11.5759 21.7843C11.6096 21.8001 11.6566 21.8203 11.712 21.8381C11.7559 21.8524 11.8629 21.8846 12 21.8846C12.1359 21.8846 12.2421 21.8529 12.2858 21.839C12.3409 21.8214 12.3878 21.8013 12.4214 21.7857C12.4889 21.7545 12.554 21.7178 12.6099 21.6842C12.7244 21.6155 12.8597 21.5239 13.007 21.4176C13.3048 21.2028 13.6935 20.8977 14.1394 20.5188C15.032 19.7606 16.1785 18.6864 17.313 17.411Z"
+                                    fill="#94A3B8" />
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_4980_2243">
+                                    <rect width="24" height="24" fill="white" />
+                                </clipPath>
+                            </defs>
+                        </svg>
+
+                        <div class="flex flex-col">
+                            <div class="text-slate-400 text-sm md:text-base">Basecamp</div>
+                            <div class="text-white text-xs sm:text-sm md:text-base line-clamp-1">
+                                Golden Sport Center
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <svg class="w-4 h-4 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_4931_848)">
+                                <path
+                                    d="M8.8628 22.6972C7.76489 23.4063 6.45622 23.7155 5.15704 23.5728C3.85787 23.4302 2.64751 22.8443 1.72966 21.9138L0.927376 21.1287C0.57577 20.769 0.378906 20.2859 0.378906 19.7829C0.378906 19.28 0.57577 18.7969 0.927376 18.4372L4.33195 15.0669C4.68875 14.7164 5.16892 14.52 5.66909 14.52C6.16926 14.52 6.64944 14.7164 7.00623 15.0669C7.36601 15.4191 7.84939 15.6163 8.35281 15.6163C8.85622 15.6163 9.3396 15.4191 9.69938 15.0669L15.0479 9.71838C15.2264 9.54246 15.3681 9.33282 15.4648 9.10165C15.5616 8.87048 15.6114 8.62239 15.6114 8.37181C15.6114 8.12122 15.5616 7.87313 15.4648 7.64196C15.3681 7.41079 15.2264 7.20115 15.0479 7.02523C14.6974 6.66844 14.501 6.18826 14.501 5.68809C14.501 5.18792 14.6974 4.70775 15.0479 4.35095L18.4388 0.960091C18.7985 0.608485 19.2815 0.411621 19.7845 0.411621C20.2875 0.411621 20.7705 0.608485 21.1302 0.960091L21.9154 1.76238C22.8454 2.68007 23.4311 3.88997 23.5741 5.18869C23.7171 6.48741 23.4086 7.79576 22.7005 8.89381C19.0093 14.3344 14.3126 19.0196 8.8628 22.6972Z"
+                                    fill="#94A3B8" />
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_4931_848">
+                                    <rect width="24" height="24" fill="white" />
+                                </clipPath>
+                            </defs>
+                        </svg>
+
+                        <div class="flex flex-col">
+                            <div class="text-slate-400 text-sm md:text-base">Kontak</div>
+                            <div class="text-white text-xs sm:text-sm md:text-base truncate max-w-[170px]">
+                                0856 9489 2547
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 mt-7">
+                    <button
+                        class="flex gap-3 md:gap-4 items-center text-white py-2 px-4 md:py-3 md:px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-sm md:text-base">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_4980_2330)">
+                                <path
+                                    d="M8.8628 22.6972C7.76489 23.4063 6.45622 23.7155 5.15704 23.5728C3.85787 23.4302 2.64751 22.8443 1.72966 21.9138L0.927376 21.1287C0.57577 20.769 0.378906 20.2859 0.378906 19.7829C0.378906 19.28 0.57577 18.7969 0.927376 18.4372L4.33195 15.0669C4.68875 14.7164 5.16892 14.52 5.66909 14.52C6.16926 14.52 6.64944 14.7164 7.00623 15.0669C7.36601 15.4191 7.84939 15.6163 8.35281 15.6163C8.85622 15.6163 9.3396 15.4191 9.69938 15.0669L15.0479 9.71838C15.2264 9.54246 15.3681 9.33282 15.4648 9.10165C15.5616 8.87048 15.6114 8.62239 15.6114 8.37181C15.6114 8.12122 15.5616 7.87313 15.4648 7.64196C15.3681 7.41079 15.2264 7.20115 15.0479 7.02523C14.6974 6.66844 14.501 6.18826 14.501 5.68809C14.501 5.18792 14.6974 4.70775 15.0479 4.35095L18.4388 0.960091C18.7985 0.608485 19.2815 0.411621 19.7845 0.411621C20.2875 0.411621 20.7705 0.608485 21.1302 0.960091L21.9154 1.76238C22.8454 2.68007 23.4311 3.88997 23.5741 5.18869C23.7171 6.48741 23.4086 7.79576 22.7005 8.89381C19.0093 14.3344 14.3126 19.0196 8.8628 22.6972Z"
+                                    fill="white" />
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_4980_2330">
+                                    <rect width="24" height="24" fill="white" />
+                                </clipPath>
+                            </defs>
+                        </svg>
+
+                        <span class="text-white text-sm md:text-base">Hubungi Team</span>
+                    </button>
+                    <button
+                        class="flex gap-3 md:gap-4 items-center text-white py-2 px-4 md:py-3 md:px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-sm md:text-base">
+                        <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_4931_608)">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M19.2858 9.42857C20.2277 9.42855 21.148 9.14638 21.928 8.61846C22.7081 8.09054 23.3121 7.34106 23.6622 6.46666C24.0123 5.59226 24.0925 4.63303 23.8923 3.71265C23.6922 2.79227 23.221 1.95293 22.5394 1.30286C21.8578 0.652786 20.9971 0.221782 20.0683 0.0654189C19.1395 -0.0909446 18.1851 0.0345013 17.3283 0.425583C16.4714 0.816664 15.7513 1.45545 15.2609 2.25958C14.7705 3.06371 14.5321 3.99631 14.5767 4.93715L7.71953 8.36572C7.03015 7.7958 6.19286 7.43377 5.30543 7.32189C4.418 7.21 3.51705 7.35289 2.70779 7.73387C1.89853 8.11485 1.21434 8.71819 0.735135 9.47344C0.255926 10.2287 0.00146484 11.1047 0.00146484 11.9991C0.00146484 12.8936 0.255926 13.7696 0.735135 14.5249C1.21434 15.2801 1.89853 15.8834 2.70779 16.2644C3.51705 16.6454 4.418 16.7883 5.30543 16.6764C6.19286 16.5645 7.03015 16.2025 7.71953 15.6326L14.5767 19.0611C14.5247 20.1588 14.8578 21.24 15.5184 22.1182C16.1789 22.9963 17.1255 23.616 18.1945 23.8704C19.2635 24.1247 20.3878 23.9977 21.373 23.5111C22.3583 23.0246 23.1426 22.2092 23.5905 21.2058C24.0384 20.2024 24.1218 19.074 23.8261 18.0157C23.5305 16.9574 22.8744 16.0356 21.9713 15.4096C21.0682 14.7836 19.9748 14.4928 18.88 14.5873C17.7853 14.6819 16.7579 15.1559 15.9755 15.9274L9.38582 12.6343C9.44243 12.2133 9.44243 11.7867 9.38582 11.3657L15.9772 8.07086C16.8292 8.91086 17.9984 9.42857 19.2875 9.42857H19.2858Z"
+                                    fill="white" />
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_4931_608">
+                                    <rect width="24" height="24" fill="white" />
+                                </clipPath>
+                            </defs>
+                        </svg>
+
+                        <span class="text-white text-sm md:text-base">Bagikan</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Player Section -->
+    <section class="py-20 lg:py-32 px-4 bg-white">
+        <div class="container flex flex-col">
+            <div class="flex flex-col lg:flex-row items-center justify-center">
+                <div class="flex flex-col gap-12 md:gap-20 w-full justify-center items-center">
+
+
+                    <div class="flex flex-col justify-center items-center container">
+                        <div class="flex flex-col w-full max-w-4xl gap-8">
+                            <div
+                                class="flex flex-col lg:flex-row justify-start lg:justify-between w-full items-start gap-4 lg:items-center">
+                                <div class="text-start text-2xl lg:text-3xl font-semibold">
+                                    Player & Lineup
+                                </div>
+                                <div class="w-full max-w-sm min-w-[200px]">
+                                    <div class="relative">
+                                        <select
+                                            class="w-full bg-white placeholder:text-slate-400 text-slate-700 text-sm border border-slate-200 rounded pl-3 pr-8 py-2 transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-400 shadow-sm focus:shadow-md appearance-none cursor-pointer">
+                                            <option value="1">Grand Champion Liga Aafi 2018-2019 Jakarta U16 Grup G
+                                            </option>
+                                            <option value="2">Grand Champion Liga Aafi 2018-2019 Jakarta U16 Grup G
+                                            </option>
+                                            <option value="3">Grand Champion Liga Aafi 2018-2019 Jakarta U16 Grup G
+                                            </option>
+                                            <option value="4">Grand Champion Liga Aafi 2018-2019 Jakarta U16 Grup G
+                                            </option>
+                                        </select>
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.2" stroke="currentColor"
+                                            class="h-5 w-5 ml-1 absolute top-2.5 right-2.5 text-slate-700">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="grid grid-cols-1 gap-12 md:gap-24 justify-items-center items-center">
+                                <!-- card -->
+                                <div
+                                    class="col-auto lg:col-span-2 flex flex-col bg-white border rounded-3xl w-full overflow-hidden">
+                                    <!-- item card -->
+
+                                    <!-- Accordion Item 1 -->
+                                    <div class="border-b border-slate-200">
+                                        <button onclick="toggleAccordion(1)"
+                                            class="w-full flex justify-between items-center p-5 text-slate-800">
+                                            <div class="flex items-center gap-4">
+                                                <h3 class="text-2xl font-bold">1</h3>
+                                                <img src="assets/images/player-1.png" alt="Player"
+                                                    class="w-12 h-12 rounded-full" />
+                                                <div class="flex flex-col items-start gap-1">
+                                                    <h3 class="text-lg font-medium text-gray-800 leading-5">
+                                                        Ahmad Kurtubi
+                                                    </h3>
+                                                    <div class="text-sm text-primary">
+                                                        Keeper
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <span id="icon-1" class="text-slate-800 transition-transform duration-300">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+                                                    fill="currentColor" class="w-4 h-4">
+                                                    <path
+                                                        d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                        <div id="content-1"
+                                            class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                            <div
+                                                class="p-5 bg-slate-50 flex flex-col md:flex-row gap-8 justify-between items-center">
+                                                <div class="flex flex-col gap-6 w-full">
+
+                                                    <img src="assets/images/player-1.png" alt="Player"
+                                                        class="w-48 h-48 rounded-full" />
+                                                    <div class="flex flex-col items-start gap-1">
+                                                        <h3 class="text-2xl font-semibold text-gray-800 leading-5">
+                                                            Ahmad Kurtubi
+                                                        </h3>
+                                                        <div class="text-md text-primary">
+                                                            Keeper
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+
+                                                        <div class="flex flex-col">
+                                                            <div class="text-slate-400 text-sm md:text-base">
+                                                                Kebangsaan
+                                                            </div>
+                                                            <div class="text-base">
+                                                                Indonesia
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="flex flex-col">
+                                                            <div class="text-slate-400 text-sm md:text-base">NISN</div>
+                                                            <div class="text-base">
+                                                                1234567890
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex flex-col">
+                                                            <div class="text-slate-400 text-sm md:text-base">Tempat
+                                                                Tanggal Lahir
+                                                            </div>
+                                                            <div class="text-base">
+                                                                Bekasi, 17 Agustus 2015
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex flex-col">
+                                                            <div class="text-slate-400 text-sm md:text-base">Usia
+                                                            </div>
+                                                            <div class="text-base">
+                                                                9 Tahun 5 Bulan
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="flex">
+
+                                                        <button onclick="window.location.href=' detail-player.html'"
+                                                            class="flex gap-3 md:gap-4 items-center text-white py-2 px-4 md:py-3 md:px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-sm md:text-base">
+                                                            <span class="text-white text-sm md:text-base">Detail
+                                                                Player</span>
+                                                        </button>
+                                                    </div>
+
+                                                </div>
+                                                <div
+                                                    class="flex flex-col gap-6 w-full items-start md:items-center justify-start md:justify-center">
+                                                    <h3 class="font-semibold text-center text-md">Player Performance
+                                                        Chart</h3>
+                                                    <canvas id="radarChart"></canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Accordion Item 2 -->
+                                    <div class="border-b border-slate-200">
+                                        <button onclick="toggleAccordion(2)"
+                                            class="w-full flex justify-between items-center p-5 text-slate-800">
+                                            <div class="flex items-center gap-4">
+                                                <h3 class="text-2xl font-bold">2</h3>
+                                                <img src="assets/images/player-2.png" alt="Player"
+                                                    class="w-12 h-12 rounded-full" />
+                                                <div class="flex flex-col items-start gap-1">
+                                                    <h3 class="text-lg font-medium text-gray-800 leading-5">
+                                                        Evan Veum
+                                                    </h3>
+                                                    <div class="text-sm text-primary">
+                                                        Keeper
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <span id="icon-1" class="text-slate-800 transition-transform duration-300">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+                                                    fill="currentColor" class="w-4 h-4">
+                                                    <path
+                                                        d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                        <div id="content-2"
+                                            class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                            
+                                        </div>
+                                    </div>
+
+                                    <!-- Accordion Item 3 -->
+                                    <div class="border-b border-slate-200">
+                                        <button onclick="toggleAccordion(3)"
+                                            class="w-full flex justify-between items-center p-5 text-slate-800">
+                                            <div class="flex items-center gap-4">
+                                                <h3 class="text-2xl font-bold">3</h3>
+                                                <img src="assets/images/player-3.png" alt="Player"
+                                                    class="w-12 h-12 rounded-full" />
+                                                <div class="flex flex-col items-start gap-1">
+                                                    <h3 class="text-lg font-medium text-gray-800 leading-5">
+                                                        Dr. Homer Predovic
+                                                    </h3>
+                                                    <div class="text-sm text-primary">
+                                                        Pemain
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <span id="icon-1" class="text-slate-800 transition-transform duration-300">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+                                                    fill="currentColor" class="w-4 h-4">
+                                                    <path
+                                                        d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                        <div id="content-3"
+                                            class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                           
+                                        </div>
+                                    </div>
+
+                                    <!-- Accordion Item 4 -->
+                                    <div class="border-b border-slate-200">
+                                        <button onclick="toggleAccordion(4)"
+                                            class="w-full flex justify-between items-center p-5 text-slate-800">
+                                            <div class="flex items-center gap-4">
+                                                <h3 class="text-2xl font-bold">4</h3>
+                                                <img src="assets/images/player-4.png" alt="Player"
+                                                    class="w-12 h-12 rounded-full" />
+                                                <div class="flex flex-col items-start gap-1">
+                                                    <h3 class="text-lg font-medium text-gray-800 leading-5">
+                                                        Ora Treutel
+                                                    </h3>
+                                                    <div class="text-sm text-primary">
+                                                        Pemain
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <span id="icon-1" class="text-slate-800 transition-transform duration-300">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+                                                    fill="currentColor" class="w-4 h-4">
+                                                    <path
+                                                        d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                        <div id="content-4"
+                                            class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                            
+                                        </div>
+                                    </div>
+
+                                    <!-- Accordion Item 5 -->
+                                    <div class="border-b border-slate-200">
+                                        <button onclick="toggleAccordion(5)"
+                                            class="w-full flex justify-between items-center p-5 text-slate-800">
+                                            <div class="flex items-center gap-4">
+                                                <h3 class="text-2xl font-bold">5</h3>
+                                                <img src="assets/images/player-4.png" alt="Player"
+                                                    class="w-12 h-12 rounded-full" />
+                                                <div class="flex flex-col items-start gap-1">
+                                                    <h3 class="text-lg font-medium text-gray-800 leading-5">
+                                                        Eva Hansen
+                                                    </h3>
+                                                    <div class="text-sm text-primary">
+                                                        Pemain
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <span id="icon-1" class="text-slate-800 transition-transform duration-300">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+                                                    fill="currentColor" class="w-4 h-4">
+                                                    <path
+                                                        d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                        <div id="content-5"
+                                            class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                            
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- berlangsung section -->
+  <section class="py-12 lg:py-20 px-4 bg-gray-100">
+    <div class="container flex flex-col gap-4 lg:gap-8">
+      <div class="font-semibold text-2xl lg:text-3xl text-start">Keikutsertaan Event</div>
+      <div class="flex flex-col items-center justify-center gap-8">
+        <!-- Scrollable Container -->
+        <div class="w-full grid grid-cols-2 lg:grid-cols-4 gap-2 lg:gap-5">
+          <div
+            class="group relative flex flex-col flex-shrink-0 py-3 lg:py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md" onclick="window.location.href='detail-event.html'">
+            <div class="flex justify-center items-center">
+              <img src="assets/images/flag-1.png" alt="Player"
+                class="w-[100px] h-[100px] rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+            </div>
+            <div class="pt-4 text-center flex flex-col gap-3">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                Indonesia Grassroots Championship 2025 U12
+              </h3>
+              <div class="flex flex-col gap-3 items-center justify-center">
+                <div class="text-sm text-primary">
+                  23 Oct 2025 - 25 Oct 2025
+                </div>
+
+                <div class="flex flex-col lg:flex-row items-center gap-2">
+                  <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                      fill="#64748B" />
+                  </svg>
+                  <div class="text-sm">
+                    Golden Sport Center
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group relative flex flex-col flex-shrink-0 py-3 lg:py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md" onclick="window.location.href='detail-event.html'">
+            <div class="flex justify-center items-center">
+              <img src="assets/images/flag-2.png" alt="Player"
+                class="w-[100px] h-[100px] rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+            </div>
+            <div class="pt-4 text-center flex flex-col gap-3">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                Indonesia Grassroots Championship 2025 U12
+              </h3>
+              <div class="flex flex-col gap-3 items-center justify-center">
+                <div class="text-sm text-primary">
+                  23 Oct 2025 - 25 Oct 2025
+                </div>
+
+                <div class="flex flex-col lg:flex-row items-center gap-2">
+                  <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                      fill="#64748B" />
+                  </svg>
+
+                  <div class="text-sm ">
+                    Golden Sport Center
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group relative flex flex-col flex-shrink-0 py-3 lg:py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md">
+            <div class="flex justify-center items-center">
+              <img src="assets/images/flag-3.png" alt="Player"
+                class="w-[100px] h-[100px] rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+            </div>
+            <div class="pt-4 text-center flex flex-col gap-3">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                Indonesia Grassroots Championship 2025 U12
+              </h3>
+              <div class="flex flex-col gap-3 items-center justify-center">
+                <div class="text-sm text-primary">
+                  23 Oct 2025 - 25 Oct 2025
+                </div>
+
+                <div class="flex flex-col lg:flex-row items-center gap-2">
+                  <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                      fill="#64748B" />
+                  </svg>
+
+                  <div class="text-sm ">
+                    Golden Sport Center
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group relative flex flex-col flex-shrink-0 py-3 lg:py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md">
+            <div class="flex justify-center items-center">
+              <img src="assets/images/flag-4.png" alt="Player"
+                class="w-[100px] h-[100px] rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+            </div>
+            <div class="pt-4 text-center flex flex-col gap-3">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                Indonesia Grassroots Championship 2025 U12
+              </h3>
+              <div class="flex flex-col gap-3 items-center justify-center">
+                <div class="text-sm text-primary">
+                  23 Oct 2025 - 25 Oct 2025
+                </div>
+                <div class="flex flex-col lg:flex-row items-center gap-2">
+                  <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                      fill="#64748B" />
+                  </svg>
+                  <div class="text-sm ">
+                    Golden Sport Center
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+    <!-- Footer Section -->
+    <section class="py-20 lg:py-32 px-4 bg-slate-950">
+        <div class="container flex flex-col gap-24">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-8">
+                <div class="flex flex-col gap-5 col-span-2">
+                    <img src="./assets/images/logo.svg" class="w-16 dark:hidden" alt="" />
+                    <div class="flex flex-col gap-2">
+                        <div class="text-xl text-white">Tentang DURAVA</div>
+                        <div class="text-md text-slate-400">
+                            Durava adalah aplikasi berbasis web yang berfokus pada pembinaan
+                            atlet dengan menyimpan data history pemain, team, dan event
+                            secara lengkap. Data Durava dibuat dan dipelihara dengan
+                            kolaborasi admin, para Coach team, dan Event Organizer.
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 text-slate-400">
+                        <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M1.25 4.20215C1.25 3.53911 1.51339 2.90322 1.98223 2.43438C2.45107 1.96554 3.08696 1.70215 3.75 1.70215H4.89333C5.61 1.70215 6.235 2.19048 6.40917 2.88548L7.33 6.57131C7.40462 6.86965 7.38955 7.18336 7.28667 7.47317C7.18379 7.76297 6.99769 8.01597 6.75167 8.20048L5.67417 9.00881C5.56167 9.09298 5.5375 9.21631 5.56917 9.30215C6.03948 10.5812 6.78216 11.7427 7.74579 12.7064C8.70941 13.67 9.87096 14.4127 11.15 14.883C11.2358 14.9146 11.3583 14.8905 11.4433 14.778L12.2517 13.7005C12.4362 13.4545 12.6892 13.2684 12.979 13.1655C13.2688 13.0626 13.5825 13.0475 13.8808 13.1221L17.5667 14.043C18.2617 14.2171 18.75 14.8421 18.75 15.5596V16.7021C18.75 17.3652 18.4866 18.0011 18.0178 18.4699C17.5489 18.9388 16.913 19.2021 16.25 19.2021H14.375C7.12667 19.2021 1.25 13.3255 1.25 6.07715V4.20215Z"
+                                fill="#94A3B8" />
+                        </svg>
+
+                        <div class="text-md">0812 9000 0000</div>
+                    </div>
+                    <div class="flex items-center gap-2 text-slate-400">
+                        <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M3 4.45215C2.46957 4.45215 1.96086 4.66286 1.58579 5.03793C1.21071 5.41301 1 5.92172 1 6.45215V7.61315L9.441 11.8341C9.61456 11.9209 9.80595 11.9661 10 11.9661C10.194 11.9661 10.3854 11.9209 10.559 11.8341L19 7.61415V6.45215C19 5.92172 18.7893 5.41301 18.4142 5.03793C18.0391 4.66286 17.5304 4.45215 17 4.45215H3Z"
+                                fill="#94A3B8" />
+                            <path
+                                d="M19 9.29102L11.23 13.176C10.8481 13.367 10.427 13.4664 10 13.4664C9.57301 13.4664 9.1519 13.367 8.77 13.176L1 9.29102V14.452C1 14.9824 1.21071 15.4912 1.58579 15.8662C1.96086 16.2413 2.46957 16.452 3 16.452H17C17.5304 16.452 18.0391 16.2413 18.4142 15.8662C18.7893 15.4912 19 14.9824 19 14.452V9.29102Z"
+                                fill="#94A3B8" />
+                        </svg>
+
+                        <div class="text-md">informasi@durava.id</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-8 col-span-2">
+                    <div class="text-xl text-white">Berita Terbaru</div>
+                    <div class="grid grid-cols-1 gap-5">
+                        <div class="flex gap-6 cursor-pointer">
+                            <img src="./assets/images/news-2.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+                            <div class="flex flex-col gap-4">
+                                <div class="flex items-center gap-3 mt-2">
+                                    <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                                    <div class="p-[3px] rounded-full bg-white"></div>
+                                    <div class="text-slate-200 text-xs md:text-sm">
+                                        10 Jan 2025
+                                    </div>
+                                </div>
+                                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                                    Supporting koni, disorda, askot, afk dalam pelaksanaan liga
+                                    aafi jakarta 3 musim 2025
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 cursor-pointer">
+                            <img src="./assets/images/news-3.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+                            <div class="flex flex-col gap-4 mt-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                                    <div class="p-[3px] rounded-full bg-white"></div>
+                                    <div class="text-slate-200 text-xs md:text-sm">
+                                        10 Jan 2025
+                                    </div>
+                                </div>
+                                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                                    Efek Pembinaan Sepak Bola Indonesia
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 cursor-pointer">
+                            <img src="./assets/images/news-4.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+                            <div class="flex flex-col gap-4 mt-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                                    <div class="p-[3px] rounded-full bg-white"></div>
+                                    <div class="text-slate-200 text-xs md:text-sm">
+                                        10 Jan 2025
+                                    </div>
+                                </div>
+                                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                                    Tak ada yang Tangguh team kuda hitam terus melaju
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-8 col-span-2">
+                    <div class="text-lg text-white">Links</div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <a href="index.html" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Home</a>
+                        <a href="event.html" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Event</a>
+                        <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Team</a>
+                        <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Player</a>
+                        <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">News</a>
+                        <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Gallery</a>
+                        <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-6 px-4 bg-slate-950 border-t border-slate-800">
+        <div class="container flex items-center justify-center">
+            <p class="text-slate-500 text-sm dark:text-slate-300">
+                Durava © 2025. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const ctx = document.getElementById('radarChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: [
+                    'Dribbling',
+                    'Technique',
+                    'Speed',
+                    'Juggling',
+                    'Shooting',
+                    'Setplay Position',
+                    'Passing',
+                    'Control'
+                ],
+                datasets: [{
+                    label: 'Player Skills',
+                    data: [80, 75, 90, 70, 85, 65, 88, 78], // Replace with your actual data
+                    backgroundColor: 'rgba(236, 28, 36, 0.2)', // Transparent red
+                    borderColor: '#EC1C24', // Main red color
+                    borderWidth: 2,
+                    pointBackgroundColor: '#EC1C24',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#EC1C24'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    r: {
+                        angleLines: {
+                            color: '#ddd' // Lines radiating from the center
+                        },
+                        grid: {
+                            color: '#ddd' // Circular grid lines
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        ticks: {
+                            stepSize: 20,
+                            showLabelBackdrop: false,
+                            color: '#666'
+                        },
+                        pointLabels: {
+                            color: '#333',
+                            font: {
+                                size: 14
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            color: '#333'
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        backgroundColor: 'rgba(236, 28, 36, 0.8)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff'
+                    }
+                }
+            }
+        });
+    </script>
+
+    <script src="assets/js/script.js"></script>
+
+    <!-- tabs js -->
+    <script src="https://unpkg.com/@material-tailwind/html@latest/scripts/tabs.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+
+    <!-- material tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@material-tailwind/html@1.0.6/dist/material-tailwind.min.js"></script>
+</body>
+
+</html>

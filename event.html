@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Durava | Liga Anak Indonesia</title>
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles/style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#EC1C24",
+            secondary: "#EC1C24",
+          },
+        },
+        container: {
+          // you can configure the container to be centered
+          center: true,
+
+          // or have default horizontal padding
+          // padding: "4rem",
+
+          // default breakpoints but with 40px removed
+          screens: {
+            sm: "600px",
+            md: "728px",
+            lg: "984px",
+            xl: "1240px",
+            "2xl": "1240px",
+          },
+        },
+        extend: {
+          fontFamily: {
+            sans: ["Space Grotesk", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .client {
+      box-shadow: -1px 40px 57px -6px rgba(245, 192, 132, 0.39);
+      -webkit-box-shadow: -1px 40px 57px -6px rgba(245, 192, 132, 0.39);
+      -moz-box-shadow: -1px 40px 57px -6px rgba(245, 192, 132, 0.39);
+    }
+
+    .navbar {
+      @media screen and (max-width: 1023px) {
+        top: 5rem;
+        padding: 24px;
+        margin-left: -20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition duration-300 ease-in-out">
+
+  <!-- Navbar -->
+  <section class="flex w-full justify-center justify-center px-4 h-auto fixed z-40">
+    <nav
+      class="container py-2 md:py-4 pl-8 pr-4 drop-shadow-2xl mx-4 mx-auto mx-4 mt-4 md:mt-8 flex items-center justify-between w-full bg-white bg-white rounded-full">
+      <button id="menu-toggle" class="lg:hidden">
+        <span class="text-3xl">&#9776;</span>
+      </button>
+      <ul id="menu"
+        class="navbar hidden lg:flex gap-4 xl:gap-8 ml-[-2rem] lg:ml-[0rem] rounded-xl text-lg items-center justify-around bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+        <li class="mb-3 lg:mb-0">
+          <a href="index.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">HOME</a>
+        </li>
+        <li class="mb-3 lg:mb-0">
+          <a href="event.html" class="text-red-500 font-medium md:font-normal text-xl lg:text-base">EVENT</a>
+        </li>
+        <li class="mb-3 lg:mb-0">
+          <a href="team.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">TEAM</a>
+        </li>
+        <li class="mb-3 lg:mb-0">
+          <a href="player.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">PLAYER</a>
+        </li>
+        <li class="mb-3 lg:mb-0 block lg:hidden">
+          <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">NEWS</a>
+        </li>
+        <li class="mb-3 lg:mb-0 block lg:hidden">
+          <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">GALLERY</a>
+        </li>
+        <li class="mb-3 lg:mb-0 block lg:hidden">
+          <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">CONTACT</a>
+        </li>
+      </ul>
+
+      <div class="hidden lg:flex flex-[0.2]">
+        <img src="./assets/images/logo.svg" class=" dark:hidden w-24 top-[-15px] absolute" alt="" srcset="" />
+        
+      </div>
+
+      <div id="menu"
+        class="navbar hidden lg:flex gap-4 xl:gap-8 text-lg items-center justify-end bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+        <ul id="menu"
+          class="navbar hidden lg:flex gap-4 xl:gap-8 text-lg items-center justify-center bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+          <li class="mb-3 lg:mb-0">
+            <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">NEWS</a>
+          </li>
+          <li class="mb-3 lg:mb-0">
+            <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">GALLERY</a>
+          </li>
+          <li class="mb-3 lg:mb-0">
+            <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">CONTACT</a>
+          </li>
+        </ul>
+
+        <button
+          class="flex gap-4 items-center text-white py-3 px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-base">
+          <span class="text-white text-sm md:text-base">Login</span>
+        </button>
+      </div>
+      <img src="./assets/images/logo.svg" class="block lg:hidden w-8 object-cover" alt="" srcset="" />
+    </nav>
+  </section>
+
+  <!-- Heading Section -->
+  <section
+    class="py-16 md:py-32 px-2 md:px-4 relative w-full bg-cover bg-center h-[350px] md:h-[400px] flex items-center justify-center"
+    style="background-image: url('assets/images/background-event.jpeg')">
+    <!-- Overlay untuk efek redup -->
+    <div class="absolute inset-0 bg-black opacity-25"></div>
+    <div class="flex flex-col gap-3 items-center z-10 mt-24">
+      <div class="text-4xl lg:text-5xl text-white font-semibold">Event</div>
+      <div class="text-sm lg:text-base text-white">
+        Kumpulan event pertanding dari seluruh Indonesia
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Search Section -->
+  <section class="mt-[-32px] bg-gray-100">
+    <div class="container px-4">
+      <div class="flex items-center justify-center gap-4 container drop-shadow-xl">
+        <div class="relative w-full max-w-xl">
+          <!-- Icon Search -->
+          <div class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M11 4a7 7 0 100 14 7 7 0 000-14zm0 0v2m0 4h.01M21 21l-4.35-4.35" />
+            </svg>
+          </div>
+          <!-- Input Field -->
+          <input type="text" placeholder="Cari event..."
+            class="w-full pl-12 pr-28 py-5 text-lg rounded-full focus:outline-none focus:ring-2 focus:none text-gray-600 placeholder-gray-400" />
+          <!-- Button -->
+          <button
+            class="absolute right-3 top-[12px] lg:top-[9px] flex gap-4 items-center text-white py-3 px-12 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-base">
+            <span class="text-white text-sm md:text-base">Cari</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- upcoming section -->
+  <section class="py-14 lg:py-20 px-4 bg-gray-100">
+    <div class="container flex flex-col">
+      <div class="flex flex-col items-start justify-center gap-4 lg:gap-8">
+        <div class="font-semibold text-2xl lg:text-3xl">Upcoming</div>
+        <!-- Scrollable Container -->
+        <div class="relative w-full overflow-x-auto">
+          <swiper-container class="mySwiper w-full" space-between="12" free-mode="true" loop="true"
+            slides-per-view="auto">
+            <swiper-slide class="w-64 pt-4">
+              <div
+                class="group relative flex flex-col flex-shrink-0 w-64 py-7 px-4 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md"
+                onclick="window.location.href='detail-event.html'">
+                <div
+                  class="absolute px-4 custom-badge -right-[1px] -top-3 bg-purple-800 text-white p-[3.5px] text-sm font-medium">
+                  Upcoming
+                </div>
+                <div class="flex justify-center items-center">
+                  <img src="assets/images/flag-1.png" alt="Player"
+                    class="w-24 h-24 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                </div>
+                <div class="pt-4 text-center flex flex-col gap-3">
+                  <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                    Indonesia Grassroots Championship 2025 U12
+                  </h3>
+                  <div class="flex flex-col gap-3 items-center justify-center">
+                    <div class="text-sm text-primary line-clamp-1">
+                      23 Oct 2025 - 25 Oct 2025
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                          fill="#64748B" />
+                      </svg>
+
+                      <div class="text-sm truncate max-w-[170px]">
+                        Golden Sport Center
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </swiper-slide>
+            <swiper-slide class="w-64 pt-4">
+              <div
+                class="group relative flex flex-col flex-shrink-0 w-64 py-7 px-4 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md" onclick="window.location.href='detail-event.html'">
+                <div
+                  class="absolute px-4 custom-badge -right-[1px] -top-3 bg-purple-800 text-white p-[3.5px] text-sm font-medium">
+                  Upcoming
+                </div>
+                <div class="flex justify-center items-center">
+                  <img src="assets/images/flag-1.png" alt="Player"
+                    class="w-24 h-24 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                </div>
+                <div class="pt-4 text-center flex flex-col gap-3">
+                  <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                    Indonesia Grassroots Championship 2025 U12
+                  </h3>
+                  <div class="flex flex-col gap-3 items-center justify-center">
+                    <div class="text-sm text-primary">
+                      23 Oct 2025 - 25 Oct 2025
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                          fill="#64748B" />
+                      </svg>
+
+                      <div class="text-sm ">
+                        Golden Sport Center
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </swiper-slide>
+            <swiper-slide class="w-64 pt-4">
+              <div
+                class="group relative flex flex-col flex-shrink-0 w-64 py-7 px-4 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md" onclick="window.location.href='detail-event.html'">
+                <div
+                  class="absolute px-4 custom-badge -right-[1px] -top-3 bg-purple-800 text-white p-[3.5px] text-sm font-medium">
+                  Upcoming
+                </div>
+                <div class="flex justify-center items-center">
+                  <img src="assets/images/flag-2.png" alt="Player"
+                    class="w-24 h-24 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                </div>
+                <div class="pt-4 text-center flex flex-col gap-3">
+                  <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                    Indonesia Grassroots Championship 2025 U12
+                  </h3>
+                  <div class="flex flex-col gap-3 items-center justify-center">
+                    <div class="text-sm text-primary">
+                      23 Oct 2025 - 25 Oct 2025
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                          fill="#64748B" />
+                      </svg>
+
+                      <div class="text-sm ">
+                        Golden Sport Center
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </swiper-slide>
+            <swiper-slide class="w-64 pt-4">
+              <div
+                class="group relative flex flex-col flex-shrink-0 w-64 py-7 px-4 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md" onclick="window.location.href='detail-event.html'">
+                <div
+                  class="absolute px-4 custom-badge -right-[1px] -top-3 bg-purple-800 text-white p-[3.5px] text-sm font-medium">
+                  Upcoming
+                </div>
+                <div class="flex justify-center items-center">
+                  <img src="assets/images/flag-3.png" alt="Player"
+                    class="w-24 h-24 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                </div>
+                <div class="pt-4 text-center flex flex-col gap-3">
+                  <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                    Indonesia Grassroots Championship 2025 U12
+                  </h3>
+                  <div class="flex flex-col gap-3 items-center justify-center">
+                    <div class="text-sm text-primary">
+                      23 Oct 2025 - 25 Oct 2025
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                          fill="#64748B" />
+                      </svg>
+
+                      <div class="text-sm ">
+                        Golden Sport Center
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </swiper-slide>
+            <swiper-slide class="w-64 pt-4">
+              <div
+                class="group relative flex flex-col flex-shrink-0 w-64 py-7 px-4 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md" onclick="window.location.href='detail-event.html'">
+                <div
+                  class="absolute px-4 custom-badge -right-[1px] -top-3 bg-purple-800 text-white p-[3.5px] text-sm font-medium">
+                  Upcoming
+                </div>
+                <div class="flex justify-center items-center">
+                  <img src="assets/images/flag-4.png" alt="Player"
+                    class="w-24 h-24 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                </div>
+                <div class="pt-4 text-center flex flex-col gap-3">
+                  <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                    Indonesia Grassroots Championship 2025 U12
+                  </h3>
+                  <div class="flex flex-col gap-3 items-center justify-center">
+                    <div class="text-sm text-primary">
+                      23 Oct 2025 - 25 Oct 2025
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                          fill="#64748B" />
+                      </svg>
+
+                      <div class="text-sm ">
+                        Golden Sport Center
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </swiper-slide>
+            <swiper-slide class="w-64 pt-4">
+              <div
+                class="group relative flex flex-col flex-shrink-0 w-64 py-7 px-4 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md" onclick="window.location.href='detail-event.html'">
+                <div
+                  class="absolute px-4 custom-badge -right-[1px] -top-3 bg-purple-800 text-white p-[3.5px] text-sm font-medium">
+                  Upcoming
+                </div>
+                <div class="flex justify-center items-center">
+                  <img src="assets/images/flag-5.png" alt="Player"
+                    class="w-24 h-24 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                </div>
+                <div class="pt-4 text-center flex flex-col gap-3">
+                  <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                    Indonesia Grassroots Championship 2025 U12
+                  </h3>
+                  <div class="flex flex-col gap-3 items-center justify-center">
+                    <div class="text-sm text-primary">
+                      23 Oct 2025 - 25 Oct 2025
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                          fill="#64748B" />
+                      </svg>
+
+                      <div class="text-sm ">
+                        Golden Sport Center
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </swiper-slide>
+          </swiper-container>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- berlangsung section -->
+  <section class="pb-14 lg:pb-20 px-4 bg-gray-100">
+    <div class="container flex flex-col gap-4 lg:gap-8">
+      <div class="font-semibold text-2xl lg:text-3xl text-start">Berlangsung</div>
+      <div class="flex flex-col items-center justify-center gap-8">
+        <!-- Scrollable Container -->
+        <div class="w-full grid grid-cols-2 lg:grid-cols-4 gap-2 lg:gap-5">
+          <div
+            class="group relative flex flex-col flex-shrink-0 py-3 lg:py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md" onclick="window.location.href='detail-event.html'">
+            <div class="flex justify-center items-center">
+              <img src="assets/images/flag-1.png" alt="Player"
+                class="w-[100px] h-[100px] rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+            </div>
+            <div class="pt-4 text-center flex flex-col gap-3">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                Indonesia Grassroots Championship 2025 U12
+              </h3>
+              <div class="flex flex-col gap-3 items-center justify-center">
+                <div class="text-sm text-primary">
+                  23 Oct 2025 - 25 Oct 2025
+                </div>
+
+                <div class="flex flex-col lg:flex-row items-center gap-2">
+                  <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                      fill="#64748B" />
+                  </svg>
+                  <div class="text-sm">
+                    Golden Sport Center
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group relative flex flex-col flex-shrink-0 py-3 lg:py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md" onclick="window.location.href='detail-event.html'">
+            <div class="flex justify-center items-center">
+              <img src="assets/images/flag-2.png" alt="Player"
+                class="w-[100px] h-[100px] rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+            </div>
+            <div class="pt-4 text-center flex flex-col gap-3">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                Indonesia Grassroots Championship 2025 U12
+              </h3>
+              <div class="flex flex-col gap-3 items-center justify-center">
+                <div class="text-sm text-primary">
+                  23 Oct 2025 - 25 Oct 2025
+                </div>
+
+                <div class="flex flex-col lg:flex-row items-center gap-2">
+                  <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                      fill="#64748B" />
+                  </svg>
+
+                  <div class="text-sm ">
+                    Golden Sport Center
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group relative flex flex-col flex-shrink-0 py-3 lg:py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md">
+            <div class="flex justify-center items-center">
+              <img src="assets/images/flag-3.png" alt="Player"
+                class="w-[100px] h-[100px] rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+            </div>
+            <div class="pt-4 text-center flex flex-col gap-3">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                Indonesia Grassroots Championship 2025 U12
+              </h3>
+              <div class="flex flex-col gap-3 items-center justify-center">
+                <div class="text-sm text-primary">
+                  23 Oct 2025 - 25 Oct 2025
+                </div>
+
+                <div class="flex flex-col lg:flex-row items-center gap-2">
+                  <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                      fill="#64748B" />
+                  </svg>
+
+                  <div class="text-sm ">
+                    Golden Sport Center
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group relative flex flex-col flex-shrink-0 py-3 lg:py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md">
+            <div class="flex justify-center items-center">
+              <img src="assets/images/flag-4.png" alt="Player"
+                class="w-[100px] h-[100px] rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+            </div>
+            <div class="pt-4 text-center flex flex-col gap-3">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                Indonesia Grassroots Championship 2025 U12
+              </h3>
+              <div class="flex flex-col gap-3 items-center justify-center">
+                <div class="text-sm text-primary">
+                  23 Oct 2025 - 25 Oct 2025
+                </div>
+                <div class="flex flex-col lg:flex-row items-center gap-2">
+                  <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                      fill="#64748B" />
+                  </svg>
+                  <div class="text-sm ">
+                    Golden Sport Center
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group relative flex flex-col flex-shrink-0 py-3 lg:py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md">
+            <div class="flex justify-center items-center">
+              <img src="assets/images/flag-5.png" alt="Player"
+                class="w-[100px] h-[100px] rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+            </div>
+            <div class="pt-4 text-center flex flex-col gap-3">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                Indonesia Grassroots Championship 2025 U12
+              </h3>
+              <div class="flex flex-col gap-3 items-center justify-center">
+                <div class="text-sm text-primary">
+                  23 Oct 2025 - 25 Oct 2025
+                </div>
+                <div class="flex flex-col lg:flex-row items-center gap-2">
+                  <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                      fill="#64748B" />
+                  </svg>
+                  <div class="text-sm ">
+                    Golden Sport Center
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group relative flex flex-col flex-shrink-0 py-3 lg:py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md">
+            <div class="flex justify-center items-center">
+              <img src="assets/images/flag-6.png" alt="Player"
+                class="w-[100px] h-[100px] rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+            </div>
+            <div class="pt-4 text-center flex flex-col gap-3">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                Indonesia Grassroots Championship 2025 U12
+              </h3>
+              <div class="flex flex-col gap-3 items-center justify-center">
+                <div class="text-sm text-primary">
+                  23 Oct 2025 - 25 Oct 2025
+                </div>
+                <div class="flex flex-col lg:flex-row items-center gap-2">
+                  <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                      fill="#64748B" />
+                  </svg>
+                  <div class="text-sm ">
+                    Golden Sport Center
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group relative flex flex-col flex-shrink-0 py-3 lg:py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md">
+            <div class="flex justify-center items-center">
+              <img src="assets/images/flag-7.png" alt="Player"
+                class="w-[100px] h-[100px] rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+            </div>
+            <div class="pt-4 text-center flex flex-col gap-3">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                Indonesia Grassroots Championship 2025 U12
+              </h3>
+              <div class="flex flex-col gap-3 items-center justify-center">
+                <div class="text-sm text-primary">
+                  23 Oct 2025 - 25 Oct 2025
+                </div>
+                <div class="flex flex-col lg:flex-row items-center gap-2">
+                  <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                      fill="#64748B" />
+                  </svg>
+                  <div class="text-sm ">
+                    Golden Sport Center
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group relative flex flex-col flex-shrink-0 py-3 lg:py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:shadow-md">
+            <div class="flex justify-center items-center">
+              <img src="assets/images/flag-8.png" alt="Player"
+                class="w-[100px] h-[100px] rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+            </div>
+            <div class="pt-4 text-center flex flex-col gap-3">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-2 leading-5">
+                Indonesia Grassroots Championship 2025 U12
+              </h3>
+              <div class="flex flex-col gap-3 items-center justify-center">
+                <div class="text-sm text-primary">
+                  23 Oct 2025 - 25 Oct 2025
+                </div>
+                <div class="flex flex-col lg:flex-row items-center gap-2">
+                  <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8.16389 0.537437C8.13309 0.540957 8.02869 0.551805 7.93189 0.561549C7.34378 0.620717 6.69658 0.812637 6.1368 1.09382C4.64341 1.84398 3.54998 3.28131 3.24426 4.89614C3.16685 5.30501 3.13318 5.92488 3.17042 6.25614C3.29202 7.33851 3.78107 8.44139 4.69227 9.68814C5.48675 10.7752 6.76447 12.0993 7.97119 13.086C8.24016 13.306 8.30391 13.3361 8.49989 13.3361C8.69587 13.3361 8.75962 13.306 9.02859 13.086C9.82552 12.4344 10.7939 11.4984 11.4766 10.7201C12.7686 9.24708 13.5655 7.82336 13.7783 6.60814C13.8375 6.26971 13.8487 6.10656 13.8387 5.72814C13.8212 5.0663 13.7154 4.54825 13.4729 3.93614C12.7532 2.11944 11.0779 0.818573 9.13405 0.566973C8.95213 0.543421 8.28855 0.523229 8.16389 0.537437ZM8.14789 1.69004C7.74427 1.7387 7.49051 1.79347 7.18506 1.89787C5.84701 2.35515 4.81659 3.44936 4.44408 4.80857C4.29058 5.36865 4.26158 5.96838 4.36363 6.47238C4.65341 7.90356 5.91934 9.6923 7.96502 11.5611C8.08005 11.6662 8.24744 11.8159 8.33702 11.8938L8.49989 12.0355L8.66264 11.8938C9.68061 11.0077 10.6157 10.0255 11.2806 9.14414C12.0383 8.13972 12.5029 7.20932 12.6517 6.39846C12.7362 5.93777 12.6998 5.33433 12.5557 4.80857C12.1128 3.19262 10.7516 1.97868 9.09189 1.71947C8.9309 1.69432 8.28055 1.67406 8.14789 1.69004ZM8.20389 3.7354C7.48722 3.8343 6.87422 4.28064 6.55483 4.93614C6.45997 5.13084 6.40147 5.31651 6.36195 5.54833C6.33008 5.73532 6.33941 6.13537 6.37995 6.32014C6.49674 6.85233 6.79208 7.30692 7.22925 7.62736C7.97765 8.17592 9.02213 8.17592 9.77053 7.62736C10.2131 7.30294 10.5066 6.84737 10.6228 6.30414C10.6637 6.1128 10.6638 5.64798 10.6229 5.45614C10.4265 4.53483 9.70843 3.86158 8.78789 3.73572C8.58795 3.7084 8.40038 3.7083 8.20389 3.7354ZM8.22974 4.89684C8.05954 4.94142 7.91925 5.02552 7.77971 5.16662C7.57261 5.37606 7.48701 5.58804 7.48837 5.88814C7.48971 6.18185 7.59019 6.41092 7.80992 6.62126C8.18941 6.98454 8.81037 6.98454 9.18986 6.62126C9.40682 6.4136 9.50946 6.18219 9.51165 5.89587C9.51314 5.69921 9.4913 5.59939 9.40886 5.42622C9.33022 5.26102 9.15584 5.07609 8.99427 4.98657C8.77822 4.86686 8.47854 4.83169 8.22974 4.89684ZM3.06602 10.6233C2.9128 10.6599 2.76824 10.7708 2.6965 10.9069C2.66946 10.9582 2.28477 11.8461 1.84162 12.8801L1.03589 14.7601L1.03635 14.8961C1.03674 15.0104 1.0439 15.0475 1.08114 15.1281C1.1387 15.2528 1.2475 15.3623 1.37013 15.419L1.46789 15.4641H8.49989H15.5319L15.6359 15.4143C15.7677 15.3512 15.8509 15.268 15.9141 15.1361C15.9579 15.0446 15.9639 15.0158 15.9636 14.8961L15.9632 14.7601L15.1578 12.8801C14.7149 11.8461 14.3303 10.9582 14.3033 10.9069C14.2467 10.7996 14.1627 10.7217 14.0365 10.6597L13.9479 10.6161L13.3799 10.611C12.7887 10.6057 12.6777 10.6141 12.5627 10.6728C12.4773 10.7163 12.3644 10.8328 12.313 10.9304C12.2718 11.0087 12.2679 11.0308 12.2679 11.1841C12.2679 11.3367 12.2719 11.3595 12.3114 11.4321C12.3881 11.5733 12.496 11.6719 12.629 11.7225C12.6847 11.7437 12.7785 11.7515 13.0662 11.7588L13.4325 11.7681L13.9742 13.032C14.2721 13.7271 14.5159 14.3013 14.5159 14.308C14.5159 14.3147 11.8087 14.3201 8.49989 14.3201C5.19109 14.3201 2.48389 14.3147 2.48389 14.308C2.48389 14.3013 2.72765 13.7271 3.02558 13.032L3.56728 11.7681L3.93358 11.7588C4.33318 11.7486 4.38088 11.7393 4.50565 11.6476C4.59686 11.5806 4.66838 11.4859 4.70885 11.3786C4.7367 11.3047 4.74173 11.2632 4.73629 11.1521C4.72662 10.955 4.65322 10.8225 4.49224 10.7117C4.35322 10.6159 4.29267 10.6085 3.66789 10.61C3.36429 10.6108 3.09344 10.6168 3.06602 10.6233Z"
+                      fill="#64748B" />
+                  </svg>
+                  <div class="text-sm ">
+                    Golden Sport Center
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="flex gap-4 items-center py-3 px-5 hover:bg-red-200 bg-red-100 rounded-full text-nowrap text-base">
+          <span class="text-red-600 text-sm md:text-base">Load More</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <section class="py-20 lg:py-32 px-4 bg-slate-950">
+    <div class="container flex flex-col gap-24">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-8">
+        <div class="flex flex-col gap-5 col-span-2">
+          <img src="./assets/images/logo.svg" class="w-16 dark:hidden" alt="" />
+          <div class="flex flex-col gap-2">
+            <div class="text-xl text-white">Tentang DURAVA</div>
+            <div class="text-md text-slate-400">
+              Durava adalah aplikasi berbasis web yang berfokus pada
+              pembinaan atlet dengan menyimpan data history pemain, team, dan
+              event secara lengkap. Data Durava dibuat dan dipelihara dengan
+              kolaborasi admin, para Coach team, dan Event Organizer.
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400">
+            <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M1.25 4.20215C1.25 3.53911 1.51339 2.90322 1.98223 2.43438C2.45107 1.96554 3.08696 1.70215 3.75 1.70215H4.89333C5.61 1.70215 6.235 2.19048 6.40917 2.88548L7.33 6.57131C7.40462 6.86965 7.38955 7.18336 7.28667 7.47317C7.18379 7.76297 6.99769 8.01597 6.75167 8.20048L5.67417 9.00881C5.56167 9.09298 5.5375 9.21631 5.56917 9.30215C6.03948 10.5812 6.78216 11.7427 7.74579 12.7064C8.70941 13.67 9.87096 14.4127 11.15 14.883C11.2358 14.9146 11.3583 14.8905 11.4433 14.778L12.2517 13.7005C12.4362 13.4545 12.6892 13.2684 12.979 13.1655C13.2688 13.0626 13.5825 13.0475 13.8808 13.1221L17.5667 14.043C18.2617 14.2171 18.75 14.8421 18.75 15.5596V16.7021C18.75 17.3652 18.4866 18.0011 18.0178 18.4699C17.5489 18.9388 16.913 19.2021 16.25 19.2021H14.375C7.12667 19.2021 1.25 13.3255 1.25 6.07715V4.20215Z"
+                fill="#94A3B8" />
+            </svg>
+
+            <div class="text-md">0812 9000 0000</div>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400">
+            <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M3 4.45215C2.46957 4.45215 1.96086 4.66286 1.58579 5.03793C1.21071 5.41301 1 5.92172 1 6.45215V7.61315L9.441 11.8341C9.61456 11.9209 9.80595 11.9661 10 11.9661C10.194 11.9661 10.3854 11.9209 10.559 11.8341L19 7.61415V6.45215C19 5.92172 18.7893 5.41301 18.4142 5.03793C18.0391 4.66286 17.5304 4.45215 17 4.45215H3Z"
+                fill="#94A3B8" />
+              <path
+                d="M19 9.29102L11.23 13.176C10.8481 13.367 10.427 13.4664 10 13.4664C9.57301 13.4664 9.1519 13.367 8.77 13.176L1 9.29102V14.452C1 14.9824 1.21071 15.4912 1.58579 15.8662C1.96086 16.2413 2.46957 16.452 3 16.452H17C17.5304 16.452 18.0391 16.2413 18.4142 15.8662C18.7893 15.4912 19 14.9824 19 14.452V9.29102Z"
+                fill="#94A3B8" />
+            </svg>
+
+            <div class="text-md">informasi@durava.id</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-8 col-span-2">
+          <div class="text-xl text-white">Berita Terbaru</div>
+          <div class="grid grid-cols-1 gap-5">
+            <div class="flex gap-6 cursor-pointer">
+              <img src="./assets/images/news-2.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-3 mt-2">
+                  <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                  <div class="p-[3px] rounded-full bg-white"></div>
+                  <div class="text-slate-200 text-xs md:text-sm">
+                    10 Jan 2025
+                  </div>
+                </div>
+                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                  Supporting koni, disorda, askot, afk dalam pelaksanaan liga aafi jakarta 3 musim 2025
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-6 cursor-pointer">
+              <img src="./assets/images/news-3.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+              <div class="flex flex-col gap-4 mt-2">
+                <div class="flex items-center gap-3">
+                  <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                  <div class="p-[3px] rounded-full bg-white"></div>
+                  <div class="text-slate-200 text-xs md:text-sm">
+                    10 Jan 2025
+                  </div>
+                </div>
+                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                  Efek Pembinaan Sepak Bola Indonesia
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-6 cursor-pointer">
+              <img src="./assets/images/news-4.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+              <div class="flex flex-col gap-4 mt-2">
+                <div class="flex items-center gap-3">
+                  <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                  <div class="p-[3px] rounded-full bg-white"></div>
+                  <div class="text-slate-200 text-xs md:text-sm">
+                    10 Jan 2025
+                  </div>
+                </div>
+                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                  Tak ada yang Tangguh team kuda hitam terus melaju
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-8 col-span-2">
+          <div class="text-lg text-white">Links</div>
+          <div class="grid grid-cols-2 gap-4">
+            <a href="index.html" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Home</a>
+            <a href="event.html" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Event</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Team</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Player</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">News</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Gallery</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-6 px-4 bg-slate-950 border-t border-slate-800">
+    <div class="container flex items-center justify-center">
+      <p class="text-slate-500 text-sm dark:text-slate-300">
+        Durava © 2025. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+  <script src="assets/js/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Durava | Liga Anak Indonesia</title>
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles/style.css" />
+  <!-- material tailwind css -->
+  <link href="https://cdn.jsdelivr.net/npm/@material-tailwind/html@1.0.6/dist/material-tailwind.min.css"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" /> -->
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#EC1C24",
+            secondary: "#EC1C24",
+          },
+        },
+        container: {
+          // you can configure the container to be centered
+          center: true,
+
+          // or have default horizontal padding
+          // padding: "4rem",
+
+          // default breakpoints but with 40px removed
+          screens: {
+            sm: "600px",
+            md: "728px",
+            lg: "984px",
+            xl: "1240px",
+            "2xl": "1240px",
+          },
+        },
+        extend: {
+          fontFamily: {
+            sans: ["Space Grotesk", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .client {
+      box-shadow: -1px 40px 57px -6px rgba(245, 192, 132, 0.39);
+      -webkit-box-shadow: -1px 40px 57px -6px rgba(245, 192, 132, 0.39);
+      -moz-box-shadow: -1px 40px 57px -6px rgba(245, 192, 132, 0.39);
+    }
+
+    .navbar {
+      @media screen and (max-width: 1023px) {
+        top: 5rem;
+        padding: 24px;
+        margin-left: -20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition duration-300 ease-in-out">
+  <!-- Navbar -->
+  <section class="flex w-full justify-center justify-center px-4 h-auto fixed z-40">
+    <nav
+      class="container py-2 md:py-4 pl-8 pr-4 drop-shadow-2xl mx-4 mx-auto mx-4 mt-4 md:mt-8 flex items-center justify-between w-full bg-white bg-white rounded-full">
+      <button id="menu-toggle" class="lg:hidden">
+        <span class="text-3xl">&#9776;</span>
+      </button>
+      <ul id="menu"
+        class="navbar hidden lg:flex gap-4 xl:gap-8 ml-[-2rem] lg:ml-[0rem] rounded-xl text-lg items-center justify-around bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+        <li class="mb-3 lg:mb-0">
+          <a href="index.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">HOME</a>
+        </li>
+        <li class="mb-3 lg:mb-0">
+          <a href="event.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">EVENT</a>
+        </li>
+        <li class="mb-3 lg:mb-0">
+          <a href="team.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">TEAM</a>
+        </li>
+        <li class="mb-3 lg:mb-0">
+          <a href="player.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">PLAYER</a>
+        </li>
+        <li class="mb-3 lg:mb-0 block lg:hidden">
+          <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">NEWS</a>
+        </li>
+        <li class="mb-3 lg:mb-0 block lg:hidden">
+          <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">GALLERY</a>
+        </li>
+        <li class="mb-3 lg:mb-0 block lg:hidden">
+          <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">CONTACT</a>
+        </li>
+      </ul>
+
+      <div class="hidden lg:flex flex-[0.2]">
+        <img src="./assets/images/logo.svg" class=" dark:hidden w-24 top-[-15px] absolute" alt="" srcset="" />
+        
+      </div>
+
+      <div id="menu"
+        class="navbar hidden lg:flex gap-4 xl:gap-8 text-lg items-center justify-end bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+        <ul id="menu"
+          class="navbar hidden lg:flex gap-4 xl:gap-8 text-lg items-center justify-center bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+          <li class="mb-3 lg:mb-0">
+            <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">NEWS</a>
+          </li>
+          <li class="mb-3 lg:mb-0">
+            <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">GALLERY</a>
+          </li>
+          <li class="mb-3 lg:mb-0">
+            <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">CONTACT</a>
+          </li>
+        </ul>
+
+        <button
+          class="flex gap-4 items-center text-white py-3 px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-base">
+          <span class="text-white text-sm md:text-base">Login</span>
+        </button>
+      </div>
+      <img src="./assets/images/logo.svg" class="block lg:hidden w-8 object-cover" alt="" srcset="" />
+    </nav>
+  </section>
+
+  <!-- Heading Section -->
+  <section
+    class="py-16 md:py-32 px-2 md:px-4 relative w-full bg-cover bg-center h-[350px] md:h-[400px] flex items-center justify-center"
+    style="background-image: url('assets/images/background-player.jpeg')">
+    <!-- Overlay untuk efek redup -->
+    <div class="absolute inset-0 bg-black opacity-50"></div>
+    <div class="flex flex-col gap-3 items-start z-10 mt-28 container px-4">
+      <div class="text-3xl lg:text-4xl text-white font-semibold">
+        Detail Event
+      </div>
+      <div class="text-sm md:text-base text-secondary">
+        Home / Event / Detail Event
+      </div>
+    </div>
+  </section>
+
+  <!-- hero section -->
+  <section class="pb-14 lg:pb-20 px-4 bg-slate-950">
+    <div class="container flex flex-col lg:flex-row gap-7">
+      <div
+        class="group relative flex flex-col flex-shrink-0 w-full h-full lg:w-[384px] lg:h-[384px] p-10 bg-slate-900 rounded-xl overflow-visible transition-all cursor-pointer hover:shadow-md">
+        <div
+          class="absolute px-4 custom-badge -right-[1px] -top-3 bg-purple-800 text-white p-[3.5px] text-sm font-medium">
+          League
+        </div>
+        <div class="flex justify-center items-center w-full h-full">
+          <img src="assets/images/flag-2.png" alt="Player"
+            class="w-56 h-56 md:w-60 md:h-60 object-cover rounded-full border-4 border-transparent" />
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-5 w-full">
+        <h3 class="text-4xl font-medium text-gray-100 lg:max-w-md">
+          Indonesia Grassroots Championship 2025 U12
+        </h3>
+
+        <div class="flex flex-col items-start text-slate-200 text-sm gap-1">
+          <p>Batasan usia :</p>
+          <p>U11 tahun kelahiran 2014, 2015, 2016</p>
+          <p>U13 tahun kelahiran 2012, 2013</p>
+          <p>U16 putra tahun kelahiran 2011, 2010, 2009</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex items-center gap-4">
+            <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 md:w-6 md:h-6" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_4918_656)">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M23.749 0.251076C23.9885 0.490596 24.0645 0.848709 23.9429 1.16486L15.3714 23.4506C15.2475 23.7729 14.9421 23.9894 14.5969 23.9997C14.2517 24.0099 13.934 23.8119 13.7911 23.4975L10.2066 15.6117L15.4806 10.3377C15.9827 9.83561 15.9827 9.02153 15.4806 8.51943C14.9785 8.01734 14.1644 8.01734 13.6623 8.51943L8.38833 13.7934L0.502457 10.2089C0.188042 10.066 -0.00988425 9.74834 0.000380995 9.40311C0.0106463 9.05791 0.227098 8.75256 0.549449 8.62858L22.8351 0.0571571C23.1513 -0.064441 23.5094 0.0115556 23.749 0.251076Z"
+                  fill="#94A3B8" />
+              </g>
+              <defs>
+                <clipPath id="clip0_4918_656">
+                  <rect width="24" height="24" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+
+            <div class="flex flex-col">
+              <div class="text-slate-400 text-sm md:text-base">
+                Pendaftaran
+              </div>
+              <div class="text-white text-xs sm:text-sm md:text-base">
+                Open
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 md:w-6 md:h-6" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_4918_1172)">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M7.71429 1.71429C7.71429 1.25963 7.53367 0.823594 7.21218 0.502103C6.89069 0.180612 6.45466 0 6 0C5.54534 0 5.10931 0.180612 4.78782 0.502103C4.46633 0.823594 4.28571 1.25963 4.28571 1.71429V3.42857H2.57143C1.88944 3.42857 1.23539 3.69949 0.753154 4.18173C0.270918 4.66396 0 5.31801 0 6L0 21.4286C0 21.7663 0.066512 22.1006 0.195738 22.4126C0.324965 22.7246 0.514375 23.0081 0.753154 23.2468C0.991933 23.4856 1.27541 23.675 1.58739 23.8043C1.89937 23.9335 2.23374 24 2.57143 24H21.4286C22.1106 24 22.7646 23.7291 23.2468 23.2468C23.7291 22.7646 24 22.1106 24 21.4286V6C24 5.66232 23.9335 5.32794 23.8043 5.01596C23.675 4.70398 23.4856 4.4205 23.2468 4.18173C23.0081 3.94295 22.7246 3.75354 22.4126 3.62431C22.1006 3.49508 21.7663 3.42857 21.4286 3.42857H19.7143V1.71429C19.7143 1.25963 19.5337 0.823594 19.2122 0.502103C18.8907 0.180612 18.4547 0 18 0C17.5453 0 17.1093 0.180612 16.7878 0.502103C16.4663 0.823594 16.2857 1.25963 16.2857 1.71429V3.42857H7.71429V1.71429ZM10.2343 9.30514C10.2343 8.93314 10.536 8.63314 10.908 8.63314H13.0937C13.464 8.63314 13.7657 8.93314 13.7657 9.30514V11.9794H16.44C16.812 11.9794 17.112 12.2811 17.112 12.6514V14.8371C17.1122 14.9255 17.095 15.0131 17.0613 15.0948C17.0277 15.1766 16.9782 15.2508 16.9158 15.3134C16.8534 15.376 16.7792 15.4257 16.6976 15.4595C16.6159 15.4934 16.5284 15.5109 16.44 15.5109H13.7657V18.1851C13.7657 18.3634 13.6949 18.5343 13.5689 18.6603C13.4429 18.7863 13.2719 18.8571 13.0937 18.8571H10.9063C10.7281 18.8571 10.5571 18.7863 10.4311 18.6603C10.3051 18.5343 10.2343 18.3634 10.2343 18.1851V15.5109H7.56C7.47161 15.5109 7.38408 15.4934 7.30244 15.4595C7.2208 15.4257 7.14664 15.376 7.08422 15.3134C7.02179 15.2508 6.97233 15.1766 6.93866 15.0948C6.90499 15.0131 6.88777 14.9255 6.888 14.8371V12.6514C6.888 12.2811 7.188 11.9794 7.56 11.9794H10.2343V9.30514Z"
+                  fill="#94A3B8" />
+              </g>
+              <defs>
+                <clipPath id="clip0_4918_1172">
+                  <rect width="24" height="24" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+
+            <div class="flex flex-col">
+              <div class="text-slate-400 text-sm md:text-base">Tanggal</div>
+              <div class="text-white text-xs sm:text-sm md:text-base line-clamp-1">
+                20 Apr 2025 - 03 Aug 2025
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 md:w-6 md:h-6" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_4931_1727)">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12.0001 -0.0012207C16.4941 -0.0012207 20.2391 3.74374 20.2391 8.23781C20.2391 9.70454 19.7349 11.151 19.0303 12.4616C18.323 13.7773 17.3867 15.0057 16.4564 16.0516C15.5244 17.0995 14.5827 17.9817 13.849 18.605C13.4825 18.9163 13.1617 19.1683 12.9144 19.3468C12.7923 19.4349 12.6779 19.5124 12.5791 19.5717C12.531 19.6005 12.4724 19.6337 12.4101 19.6625C12.3791 19.6768 12.3345 19.696 12.2813 19.7129C12.2394 19.7263 12.1348 19.7577 12.0001 19.7577C11.8642 19.7577 11.7587 19.7258 11.7167 19.7123C11.6632 19.6949 11.6184 19.6756 11.5874 19.6612C11.525 19.632 11.4663 19.5986 11.4183 19.5695C11.3195 19.5096 11.2052 19.4315 11.0831 19.3427C10.836 19.163 10.5153 18.9093 10.149 18.5959C9.41567 17.9688 8.47439 17.082 7.54283 16.0313C6.61312 14.9827 5.67726 13.7532 4.97015 12.4406C4.26607 11.1336 3.76106 9.69304 3.76106 8.23781C3.76106 3.74374 7.50602 -0.0012207 12.0001 -0.0012207ZM12.0001 10.6984C10.6411 10.6984 9.53946 9.59678 9.53946 8.23781C9.53946 6.87885 10.6411 5.77718 12.0001 5.77718C13.3591 5.77718 14.4607 6.87885 14.4607 8.23781C14.4607 9.59678 13.3591 10.6984 12.0001 10.6984ZM17.313 17.411C17.6293 17.0554 17.9457 16.6829 18.2563 16.2959H20.5588C20.9017 16.2959 21.2116 16.5003 21.3467 16.8154L23.9142 22.8065C24.0277 23.0714 24.0006 23.3755 23.842 23.616C23.6834 23.8565 23.4145 24.0012 23.1265 24.0012H0.873746C0.585625 24.0012 0.316777 23.8565 0.158169 23.616C-0.000439689 23.3755 -0.0275883 23.0714 0.0859093 22.8065L2.65351 16.8154C2.78858 16.5003 3.09847 16.2959 3.44137 16.2959H5.76479C6.06834 16.6739 6.37734 17.0382 6.68606 17.3863C7.82011 18.6655 8.9662 19.7453 9.85843 20.5082C10.3042 20.8895 10.6927 21.1968 10.9903 21.4132C11.1376 21.5203 11.2728 21.6125 11.3873 21.6818C11.4432 21.7157 11.5083 21.7528 11.5759 21.7843C11.6096 21.8001 11.6566 21.8203 11.712 21.8381C11.7559 21.8524 11.8629 21.8846 12 21.8846C12.1359 21.8846 12.2421 21.8529 12.2858 21.839C12.3409 21.8214 12.3878 21.8013 12.4214 21.7857C12.4889 21.7545 12.554 21.7178 12.6099 21.6842C12.7244 21.6155 12.8597 21.5239 13.007 21.4176C13.3048 21.2028 13.6935 20.8977 14.1394 20.5188C15.032 19.7606 16.1785 18.6864 17.313 17.411Z"
+                  fill="#94A3B8" />
+              </g>
+              <defs>
+                <clipPath id="clip0_4931_1727">
+                  <rect width="24" height="24" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+
+            <div class="flex flex-col">
+              <div class="text-slate-400 text-sm md:text-base">Lokasi</div>
+              <div class="text-white text-xs sm:text-sm md:text-base line-clamp-1">
+                Golden Sport Center.
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <svg class="w-4 h-4 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_4931_848)">
+                <path
+                  d="M8.8628 22.6972C7.76489 23.4063 6.45622 23.7155 5.15704 23.5728C3.85787 23.4302 2.64751 22.8443 1.72966 21.9138L0.927376 21.1287C0.57577 20.769 0.378906 20.2859 0.378906 19.7829C0.378906 19.28 0.57577 18.7969 0.927376 18.4372L4.33195 15.0669C4.68875 14.7164 5.16892 14.52 5.66909 14.52C6.16926 14.52 6.64944 14.7164 7.00623 15.0669C7.36601 15.4191 7.84939 15.6163 8.35281 15.6163C8.85622 15.6163 9.3396 15.4191 9.69938 15.0669L15.0479 9.71838C15.2264 9.54246 15.3681 9.33282 15.4648 9.10165C15.5616 8.87048 15.6114 8.62239 15.6114 8.37181C15.6114 8.12122 15.5616 7.87313 15.4648 7.64196C15.3681 7.41079 15.2264 7.20115 15.0479 7.02523C14.6974 6.66844 14.501 6.18826 14.501 5.68809C14.501 5.18792 14.6974 4.70775 15.0479 4.35095L18.4388 0.960091C18.7985 0.608485 19.2815 0.411621 19.7845 0.411621C20.2875 0.411621 20.7705 0.608485 21.1302 0.960091L21.9154 1.76238C22.8454 2.68007 23.4311 3.88997 23.5741 5.18869C23.7171 6.48741 23.4086 7.79576 22.7005 8.89381C19.0093 14.3344 14.3126 19.0196 8.8628 22.6972Z"
+                  fill="#94A3B8" />
+              </g>
+              <defs>
+                <clipPath id="clip0_4931_848">
+                  <rect width="24" height="24" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+
+            <div class="flex flex-col">
+              <div class="text-slate-400 text-sm md:text-base">Kontak</div>
+              <div class="text-white text-xs sm:text-sm md:text-base truncate max-w-[170px]">
+                0856 9489 2547
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 mt-7">
+          <button
+            class="flex gap-3 md:gap-4 items-center text-white py-2 px-4 md:py-3 md:px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-sm md:text-base">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 md:w-6 md:h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M5.50517 1.51636C5.06093 1.51636 4.62411 1.62959 4.23595 1.84523C3.8407 2.04671 3.50708 2.35127 3.27048 2.72683C3.03046 3.10779 2.89946 3.54727 2.8917 3.99746L2.89159 20.0223L2.8917 20.0353C2.89946 20.4854 3.03046 20.9249 3.27048 21.3059C3.50708 21.6815 3.8407 21.986 4.23595 22.1876C4.62411 22.4031 5.06093 22.5164 5.50517 22.5164C5.95572 22.5164 6.39861 22.3999 6.79087 22.1782C6.79951 22.1734 6.80804 22.1683 6.81647 22.1631L19.7789 14.1459C20.172 13.9478 20.5038 13.646 20.7384 13.2728C20.9804 12.8874 21.1089 12.4415 21.1089 11.9863C21.1089 11.5312 20.9804 11.0853 20.7384 10.6999C20.5036 10.3262 20.1712 10.0242 19.7777 9.82609L6.81434 1.86829C6.8066 1.86354 6.79878 1.85894 6.79087 1.85447C6.39861 1.63283 5.95572 1.51636 5.50517 1.51636Z"
+                fill="white" />
+            </svg>
+            <span class="text-white text-sm md:text-base">Join Event</span>
+          </button>
+          <button
+            class="flex gap-3 md:gap-4 items-center text-white py-2 px-4 md:py-3 md:px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-sm md:text-base">
+            <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_4931_608)">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M19.2858 9.42857C20.2277 9.42855 21.148 9.14638 21.928 8.61846C22.7081 8.09054 23.3121 7.34106 23.6622 6.46666C24.0123 5.59226 24.0925 4.63303 23.8923 3.71265C23.6922 2.79227 23.221 1.95293 22.5394 1.30286C21.8578 0.652786 20.9971 0.221782 20.0683 0.0654189C19.1395 -0.0909446 18.1851 0.0345013 17.3283 0.425583C16.4714 0.816664 15.7513 1.45545 15.2609 2.25958C14.7705 3.06371 14.5321 3.99631 14.5767 4.93715L7.71953 8.36572C7.03015 7.7958 6.19286 7.43377 5.30543 7.32189C4.418 7.21 3.51705 7.35289 2.70779 7.73387C1.89853 8.11485 1.21434 8.71819 0.735135 9.47344C0.255926 10.2287 0.00146484 11.1047 0.00146484 11.9991C0.00146484 12.8936 0.255926 13.7696 0.735135 14.5249C1.21434 15.2801 1.89853 15.8834 2.70779 16.2644C3.51705 16.6454 4.418 16.7883 5.30543 16.6764C6.19286 16.5645 7.03015 16.2025 7.71953 15.6326L14.5767 19.0611C14.5247 20.1588 14.8578 21.24 15.5184 22.1182C16.1789 22.9963 17.1255 23.616 18.1945 23.8704C19.2635 24.1247 20.3878 23.9977 21.373 23.5111C22.3583 23.0246 23.1426 22.2092 23.5905 21.2058C24.0384 20.2024 24.1218 19.074 23.8261 18.0157C23.5305 16.9574 22.8744 16.0356 21.9713 15.4096C21.0682 14.7836 19.9748 14.4928 18.88 14.5873C17.7853 14.6819 16.7579 15.1559 15.9755 15.9274L9.38582 12.6343C9.44243 12.2133 9.44243 11.7867 9.38582 11.3657L15.9772 8.07086C16.8292 8.91086 17.9984 9.42857 19.2875 9.42857H19.2858Z"
+                  fill="white" />
+              </g>
+              <defs>
+                <clipPath id="clip0_4931_608">
+                  <rect width="24" height="24" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+
+            <span class="text-white text-sm md:text-base">Bagikan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jadwal Section -->
+  <section class="py-20 lg:py-40 px-4 bg-gray-100">
+    <div class="container flex flex-col">
+      <div class="flex flex-col lg:flex-row items-center justify-center">
+        <div class="flex flex-col gap-12 md:gap-20 w-full justify-center items-center">
+          <div class="flex flex-col justify-center items-center gap-2">
+            <div class="text-md text-red-500">THE MATCH</div>
+            <div class="text-3xl md:text-4xl lg:text-5xl font-bold text-center">
+              Jadwal Pertandingan
+            </div>
+          </div>
+
+          <div class="flex justify-center items-center">
+
+            <!-- tabs control -->
+            <ul class="relative flex flex-wrap px-1.5 py-1.5 list-none rounded-md bg-slate-200" data-tabs="tabs"
+              role="list">
+              <li class="z-30 flex-auto text-center">
+                <a class="z-30 flex items-center justify-center w-full px-4 py-2 text-sm mb-0 transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+                  data-tab-target="" role="tab" aria-selected="true" aria-controls="live">
+                  U10
+                </a>
+              </li>
+              <li class="z-30 flex-auto text-center">
+                <a class="z-30 flex items-center justify-center w-full px-4 py-2 mb-0 text-sm transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+                  data-tab-target="" role="tab" aria-selected="false" aria-controls="schedule">
+                  U13
+                </a>
+              </li>
+              <li class="z-30 flex-auto text-center">
+                <a class="z-30 flex items-center justify-center w-full px-4 py-2 text-sm mb-0 transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+                  data-tab-target="" role="tab" aria-selected="false" aria-controls="result">
+                  U16
+                </a>
+              </li>
+            </ul>
+
+          </div>
+          <div class="flex flex-col justify-center items-center container">
+            <div class="flex flex-col w-full max-w-4xl gap-4">
+              <div class="text-start text-base md:text-lg lg:text-xl font-medium">
+                19 Januari 2025
+              </div>
+              <div class="grid grid-cols-1 gap-12 md:gap-24 justify-items-center items-center">
+                <!-- card -->
+                <div class="col-auto lg:col-span-2 flex flex-col bg-white border rounded-3xl w-full">
+                  <!-- item card -->
+                  <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100">
+                    <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                      <span
+                        class="truncate text-sm md:text-base text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                        Kosong Dua Ewako
+                      </span>
+                      <img src="assets/images/flag-1.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                    </div>
+                    <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                      <div class="font-semibold text-2xl lg:text-3xl">
+                        VS
+                      </div>
+                      <div class="text-gray-600 text-sm">10:30</div>
+                    </div>
+                    <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                      <img src="assets/images/flag-2.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                      <span
+                        class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                        Akademi Sepak Bola Larangan
+                      </span>
+                    </div>
+                  </div>
+                  <!-- item card -->
+                  <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100 bg-slate-50">
+                    <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                      <span
+                        class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                        Kosong Dua Ewako
+                      </span>
+                      <img src="assets/images/flag-3.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                    </div>
+                    <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                      <div class="font-semibold text-2xl lg:text-3xl">
+                        VS
+                      </div>
+                      <div class="text-gray-600 text-sm">10:30</div>
+                    </div>
+                    <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                      <img src="assets/images/flag-4.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                      <span
+                        class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                        Akademi Sepak Bola Larangan
+                      </span>
+                    </div>
+                  </div>
+                  <!-- item card -->
+                  <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100">
+                    <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                      <span
+                        class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                        Kosong Dua Ewako
+                      </span>
+                      <img src="assets/images/flag-5.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                    </div>
+                    <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                      <div class="font-semibold text-2xl lg:text-3xl">
+                        VS
+                      </div>
+                      <div class="text-gray-600 text-sm">10:30</div>
+                    </div>
+                    <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                      <img src="assets/images/flag-4.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                      <span
+                        class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                        Akademi Sepak Bola Larangan
+                      </span>
+                    </div>
+                  </div>
+                  <!-- item card -->
+                  <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100 bg-slate-50">
+                    <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                      <span
+                        class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                        Kosong Dua Ewako
+                      </span>
+                      <img src="assets/images/flag-7.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                    </div>
+                    <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                     
+                      <div class="font-semibold text-2xl lg:text-3xl">
+                        VS
+                      </div>
+                      <div class="text-gray-600 text-sm">10:30</div>
+                    </div>
+                    <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                      <img src="assets/images/flag-8.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                      <span
+                        class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                        Akademi Sepak Bola Larangan
+                      </span>
+                    </div>
+                  </div>
+                  <!-- item card -->
+                  <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100">
+                    <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                      <span
+                        class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                        Kosong Dua Ewako
+                      </span>
+                      <img src="assets/images/flag-9.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                    </div>
+                    <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                      <div class="font-semibold text-2xl lg:text-3xl">
+                        VS
+                      </div>
+                      <div class="text-gray-600 text-sm">10:30</div>
+                    </div>
+                    <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                      <img src="assets/images/flag-10.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                      <span
+                        class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                        Akademi Sepak Bola Larangan
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jadwal Section -->
+  <section class="py-20 lg:py-40 px-4 bg-slate-950 peserta">
+    <div class="container flex flex-col">
+      <div class="flex flex-col lg:flex-row items-center justify-center">
+        <div class="flex flex-col gap-12 md:gap-20 w-full justify-center items-center">
+          <div class="flex flex-col justify-center items-center gap-2">
+            <div class="text-md text-red-500">PESERTA</div>
+            <div class="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-white">
+              Klub terdaftar
+            </div>
+          </div>
+
+          <div class="flex justify-center items-center">
+           <!-- tabs control -->
+           <ul class="relative flex flex-wrap px-1.5 py-1.5 list-none rounded-md bg-slate-100" data-tabs="tabs"
+           role="list">
+           <li class="z-30 flex-auto text-center">
+             <a class="z-30 flex items-center justify-center w-full px-4 py-2 text-sm mb-0 transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+               data-tab-target="" role="tab" aria-selected="true" aria-controls="live">
+               U10
+             </a>
+           </li>
+           <li class="z-30 flex-auto text-center">
+             <a class="z-30 flex items-center justify-center w-full px-4 py-2 mb-0 text-sm transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+               data-tab-target="" role="tab" aria-selected="false" aria-controls="schedule">
+               U13
+             </a>
+           </li>
+           <li class="z-30 flex-auto text-center">
+             <a class="z-30 flex items-center justify-center w-full px-4 py-2 text-sm mb-0 transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+               data-tab-target="" role="tab" aria-selected="false" aria-controls="result">
+               U16
+             </a>
+           </li>
+         </ul>
+          </div>
+          <div class="flex flex-col justify-center items-center container">
+            <div class="flex justify-center items-center container">
+              <!-- Scrollable Container -->
+              <div class="relative w-full mySwiper">
+                <swiper-container class="mySwiper w-full" space-between="12" loop="true" free-mode="true" keyboard="true"
+                   mousewheel="true" autoplay-delay="2500" slides-per-view="auto" breakpoints='{
+                      "600": {
+                        "slidesPerView": 2
+                      },
+                      "728": {
+                        "slidesPerView": 3
+                      },
+                      "990": {
+                        "slidesPerView": 4
+                      },
+                      "1240": {
+                        "slidesPerView": 6
+                      }
+                    }'>
+                  <swiper-slide class="w-3/6 md:w-full pt-4">
+                    <div
+                      class="group relative flex flex-col py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="flex justify-center items-center">
+                        <img src="assets/images/flag-1.png" alt="Player"
+                          class="w-28 h-28 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="pt-4 text-center">
+                        <h3 class="text-base md:text-lg font-medium text-gray-800 line-clamp-1">
+                          Akademi putsal jakarta selatan
+                        </h3>
+                      </div>
+                    </div>
+                  </swiper-slide>
+                  <swiper-slide class="w-3/6 md:w-full pt-4">
+                    <div
+                      class="group relative flex flex-col py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="flex justify-center items-center">
+                        <img src="assets/images/flag-2.png" alt="Player"
+                          class="w-28 h-28 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="pt-4 text-center">
+                        <h3 class="text-base md:text-lg font-medium text-gray-800 line-clamp-1">
+                          Akademi bekasi
+                        </h3>
+                      </div>
+                    </div>
+                  </swiper-slide>
+                  <swiper-slide class="w-3/6 md:w-full pt-4">
+                    <div
+                      class="group relative flex flex-col py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="flex justify-center items-center">
+                        <img src="assets/images/flag-4.png" alt="Player"
+                          class="w-28 h-28 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="pt-4 text-center">
+                        <h3 class="text-base md:text-lg font-medium text-gray-800 line-clamp-1">
+                          Mencester United
+                        </h3>
+                      </div>
+                    </div>
+                  </swiper-slide>
+                  <swiper-slide class="w-3/6 md:w-full pt-4">
+                    <div
+                      class="group relative flex flex-col py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="flex justify-center items-center">
+                        <img src="assets/images/flag-5.png" alt="Player"
+                          class="w-28 h-28 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="pt-4 text-center">
+                        <h3 class="text-base md:text-lg font-medium text-gray-800 line-clamp-1">
+                          Barcha
+                        </h3>
+                      </div>
+                    </div>
+                  </swiper-slide>
+                  <swiper-slide class="w-3/6 md:w-full pt-4">
+                    <div
+                      class="group relative flex flex-col py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="flex justify-center items-center">
+                        <img src="assets/images/flag-6.png" alt="Player"
+                          class="w-28 h-28 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="pt-4 text-center">
+                        <h3 class="text-base md:text-lg font-medium text-gray-800 line-clamp-1">
+                          Liber pul
+                        </h3>
+                      </div>
+                    </div>
+                  </swiper-slide>
+                  <swiper-slide class="w-3/6 md:w-full pt-4">
+                    <div
+                      class="group relative flex flex-col py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="flex justify-center items-center">
+                        <img src="assets/images/flag-7.png" alt="Player"
+                          class="w-28 h-28 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="pt-4 text-center">
+                        <h3 class="text-base md:text-lg font-medium text-gray-800 line-clamp-1">
+                          Messi
+                        </h3>
+                      </div>
+                    </div>
+                  </swiper-slide>
+                  <swiper-slide class="w-3/6 md:w-full pt-4">
+                    <div
+                      class="group relative flex flex-col py-7 px-3 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="flex justify-center items-center">
+                        <img src="assets/images/flag-5.png" alt="Player"
+                          class="w-28 h-28 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="pt-4 text-center">
+                        <h3 class="text-base md:text-lg font-medium text-gray-800 line-clamp-1">
+                          Barcha
+                        </h3>
+                      </div>
+                    </div>
+                  </swiper-slide>
+                </swiper-container>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Klassemen Section -->
+  <section class="py-20 lg:py-40 px-4 bg-gray-100">
+    <div class="container flex flex-col">
+      <div class="flex flex-col lg:flex-row items-center justify-center">
+        <div class="flex flex-col gap-12 md:gap-20 w-full justify-center items-center">
+          <div class="flex flex-col justify-center items-center gap-2">
+            <div class="text-md text-red-500">TEAMS</div>
+            <div class="text-3xl md:text-4xl lg:text-5xl font-bold text-center">
+              Klasemen & Top Scorer
+            </div>
+          </div>
+
+          <div class="flex justify-center items-center">
+            <!-- tabs control -->
+            <ul class="relative flex flex-wrap px-1.5 py-1.5 list-none rounded-md bg-slate-200" data-tabs="tabs"
+              role="list">
+              <li class="z-30 flex-auto text-center">
+                <a class="z-30 flex items-center justify-center w-full px-4 py-2 text-sm mb-0 transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+                  data-tab-target="" role="tab" aria-selected="true" aria-controls="live">
+                  U10
+                </a>
+              </li>
+              <li class="z-30 flex-auto text-center">
+                <a class="z-30 flex items-center justify-center w-full px-4 py-2 mb-0 text-sm transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+                  data-tab-target="" role="tab" aria-selected="false" aria-controls="schedule">
+                  U13
+                </a>
+              </li>
+              <li class="z-30 flex-auto text-center">
+                <a class="z-30 flex items-center justify-center w-full px-4 py-2 text-sm mb-0 transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+                  data-tab-target="" role="tab" aria-selected="false" aria-controls="result">
+                  U16
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col items-center md:items-start container gap-7">
+            <div class="text-center md:text-start text-2xl md:text-3xl lg:text-4xl font-semibold">
+              Klasemen
+            </div>
+            <div class="relative flex flex-col w-full h-full overflow-scroll text-gray-700 bg-white bg-clip-border">
+              <table class="w-full text-left table-auto min-w-max">
+                <thead>
+                  <tr>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        Team
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        MN
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        M
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        MP
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        S
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        KP
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        K
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        GM
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        GK
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        P
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        KLS
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50 w-80">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold text-center">
+                        MATCH
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        🛑
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        🟨
+                      </p>
+                    </th>
+                    <th class="p-4 border-b border-blue-gray-100 bg-gray-100/50">
+                      <p
+                        class="block font-sans text-sm antialiased font-normal leading-none text-blue-gray-900 font-semibold">
+                        🟩
+                      </p>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-4 border-b border-blue-gray-50">
+                      <div class="flex items-center gap-3">
+                        <img src="assets/images/flag-1.png" class="w-10 h-10 object-cover" alt="" srcset="" />
+                        <p
+                          class="block font-sans text-sm antialiased font-normal leading-normal text-blue-gray-900 font-semibold">
+                          BEAVERS FC
+                        </p>
+                      </div>
+                    </td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-6 border-b border-blue-gray-50 flex items-center justify-center gap-2 text-center">
+                      <div class="w-7 h-7 bg-red-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">L</span>
+                      </div>
+                      <div class="w-7 h-7 bg-green-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">W</span>
+                      </div>
+                      <div class="w-7 h-7 bg-green-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">W</span>
+                      </div>
+                      <div class="w-7 h-7 bg-blue-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">D</span>
+                      </div>
+                    </td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                  </tr>
+
+                  <tr>
+                    <td class="p-4 border-b border-blue-gray-50">
+                      <div class="flex items-center gap-3">
+                        <img src="assets/images/flag-2.png" class="w-10 h-10 object-cover" alt="" srcset="" />
+                        <p
+                          class="block font-sans text-sm antialiased font-normal leading-normal text-blue-gray-900 font-semibold">
+                          Akademi Sepak Bola Larangan
+                        </p>
+                      </div>
+                    </td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-6 border-b border-blue-gray-50 flex items-center justify-center gap-2 text-center">
+                      <div class="w-7 h-7 bg-red-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">L</span>
+                      </div>
+                      <div class="w-7 h-7 bg-green-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">W</span>
+                      </div>
+                      <div class="w-7 h-7 bg-green-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">W</span>
+                      </div>
+                      <div class="w-7 h-7 bg-blue-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">D</span>
+                      </div>
+                    </td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 border-b border-blue-gray-50">
+                      <div class="flex items-center gap-3">
+                        <img src="assets/images/flag-3.png" class="w-10 h-10 object-cover" alt="" srcset="" />
+                        <p
+                          class="block font-sans text-sm antialiased font-normal leading-normal text-blue-gray-900 font-semibold">
+                          Merah Putih FA
+                        </p>
+                      </div>
+                    </td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-6 border-b border-blue-gray-50 flex items-center justify-center gap-2 text-center">
+                      <div class="w-7 h-7 bg-red-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">L</span>
+                      </div>
+                      <div class="w-7 h-7 bg-green-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">W</span>
+                      </div>
+                      <div class="w-7 h-7 bg-green-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">W</span>
+                      </div>
+                      <div class="w-7 h-7 bg-blue-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">D</span>
+                      </div>
+                    </td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 border-b border-blue-gray-50">
+                      <div class="flex items-center gap-3">
+                        <img src="assets/images/flag-4.png" class="w-10 h-10 object-cover" alt="" srcset="" />
+                        <p
+                          class="block font-sans text-sm antialiased font-normal leading-normal text-blue-gray-900 font-semibold">
+                          Merah Putih FA
+                        </p>
+                      </div>
+                    </td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-6 border-b border-blue-gray-50 flex items-center justify-center gap-2 text-center">
+                      <div class="w-7 h-7 bg-red-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">L</span>
+                      </div>
+                      <div class="w-7 h-7 bg-green-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">W</span>
+                      </div>
+                      <div class="w-7 h-7 bg-green-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">W</span>
+                      </div>
+                      <div class="w-7 h-7 bg-blue-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">D</span>
+                      </div>
+                    </td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 border-b border-blue-gray-50">
+                      <div class="flex items-center gap-3">
+                        <img src="assets/images/flag-6.png" class="w-10 h-10 object-cover" alt="" srcset="" />
+                        <p
+                          class="block font-sans text-sm antialiased font-normal leading-normal text-blue-gray-900 font-semibold truncate max-w-[150px]">
+                          Kosong Dua Ewako asdasdKosong Dua Ewako
+                        </p>
+                      </div>
+                    </td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-6 border-b border-blue-gray-50 flex items-center justify-center gap-2 text-center">
+                      <div class="w-7 h-7 bg-red-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">L</span>
+                      </div>
+                      <div class="w-7 h-7 bg-green-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">W</span>
+                      </div>
+                      <div class="w-7 h-7 bg-green-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">W</span>
+                      </div>
+                      <div class="w-7 h-7 bg-blue-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">D</span>
+                      </div>
+                    </td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 border-b border-blue-gray-50">
+                      <div class="flex items-center gap-3">
+                        <img src="assets/images/flag-1.png" class="w-10 h-10 object-cover" alt="" srcset="" />
+                        <p
+                          class="block font-sans text-sm antialiased font-normal leading-normal text-blue-gray-900 font-semibold">
+                          BEAVERS FC
+                        </p>
+                      </div>
+                    </td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-6 border-b border-blue-gray-50 flex items-center justify-center gap-2 text-center">
+                      <div class="w-7 h-7 bg-red-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">L</span>
+                      </div>
+                      <div class="w-7 h-7 bg-green-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">W</span>
+                      </div>
+                      <div class="w-7 h-7 bg-green-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">W</span>
+                      </div>
+                      <div class="w-7 h-7 bg-blue-500 text-white">
+                        <span class="w-full h-full flex items-center justify-center">D</span>
+                      </div>
+                    </td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                    <td class="p-4 border-b border-blue-gray-50">0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-center items-center container">
+            <div class="flex items-center md:items-start container mb-10">
+              <div class="text-center md:text-start text-2xl md:text-3xl lg:text-4xl font-semibold w-full">
+                Top Score
+              </div>
+            </div>
+            <!-- Scrollable Container -->
+            <div class="relative w-full">
+              <swiper-container class="mySwiper w-full" space-between="12" free-mode="true" slides-per-view="auto">
+                <swiper-slide class="w-60 pt-20">
+                  <div onclick="window.location.href=' detail-player.html'"
+                    class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                    <div class="relative flex justify-center items-center">
+                      <img src="assets/images/player-1.png" alt="Player"
+                        class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      <!-- <div
+                      class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                      10th
+                    </div> -->
+                    </div>
+                    <div class="mt-[4rem] p-4 text-center">
+                      <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                        Christian Natanael Alvaro
+                      </h3>
+                      <p class="text-sm font-medium text-red-500">
+                        ⚽️ 6 GOALS
+                      </p>
+                      <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                        <img src="assets/images/flag-1.png" class="w-7 h-7 object-cover" alt="" srcset="" />
+                        <div class="text-sm text-gray-500 line-clamp-1">
+                          Kosong Dua Ewako
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </swiper-slide>
+
+                <swiper-slide class="w-60 pt-20">
+                  <div onclick="window.location.href=' detail-player.html'"
+                    class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                    <div class="relative flex justify-center items-center">
+                      <img src="assets/images/player-2.png" alt="Player"
+                        class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      <!-- <div
+                        class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                        10th
+                      </div> -->
+                    </div>
+                    <div class="mt-[4rem] p-4 text-center">
+                      <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                        Christian Natanael Alvaro
+                      </h3>
+                      <p class="text-sm font-medium text-red-500">
+                        ⚽️ 6 GOALS
+                      </p>
+                      <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                        <img src="assets/images/flag-2.png" class="w-7 h-7 object-cover" alt="" srcset="" />
+                        <div class="text-sm text-gray-500 line-clamp-1">
+                          Kosong Dua Ewako
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </swiper-slide>
+
+                <swiper-slide class="w-60 pt-20">
+                  <div onclick="window.location.href=' detail-player.html'"
+                    class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                    <div class="relative flex justify-center items-center">
+                      <img src="assets/images/player-3.png" alt="Player"
+                        class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      <!-- <div
+                      class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                      10th
+                    </div> -->
+                    </div>
+                    <div class="mt-[4rem] p-4 text-center">
+                      <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                        Christian Natanael Alvaro
+                      </h3>
+                      <p class="text-sm font-medium text-red-500">
+                        ⚽️ 6 GOALS
+                      </p>
+                      <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                        <img src="assets/images/flag-3.png" class="w-7 h-7 object-cover" alt="" srcset="" />
+                        <div class="text-sm text-gray-500 line-clamp-1">
+                          Kosong Dua Ewako
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </swiper-slide>
+
+                <swiper-slide class="w-60 pt-20">
+                  <div onclick="window.location.href=' detail-player.html'"
+                    class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                    <div class="relative flex justify-center items-center">
+                      <img src="assets/images/player-4.png" alt="Player"
+                        class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      <!-- <div
+                      class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                      10th
+                    </div> -->
+                    </div>
+                    <div class="mt-[4rem] p-4 text-center">
+                      <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                        Christian Natanael Alvaro
+                      </h3>
+                      <p class="text-sm font-medium text-red-500">
+                        ⚽️ 6 GOALS
+                      </p>
+                      <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                        <img src="assets/images/flag-4.png" class="w-7 h-7 object-cover" alt="" srcset="" />
+                        <div class="text-sm text-gray-500 line-clamp-1">
+                          Kosong Dua Ewako
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </swiper-slide>
+
+                <swiper-slide class="w-60 pt-20">
+                  <div onclick="window.location.href=' detail-player.html'"
+                    class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                    <div class="relative flex justify-center items-center">
+                      <img src="assets/images/player-5.png" alt="Player"
+                        class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      <!-- <div
+                      class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                      10th
+                    </div> -->
+                    </div>
+                    <div class="mt-[4rem] p-4 text-center">
+                      <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                        Christian Natanael Alvaro
+                      </h3>
+                      <p class="text-sm font-medium text-red-500">
+                        ⚽️ 6 GOALS
+                      </p>
+                      <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                        <img src="assets/images/flag-5.png" class="w-7 h-7 object-cover" alt="" srcset="" />
+                        <div class="text-sm text-gray-500 line-clamp-1">
+                          Kosong Dua Ewako
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </swiper-slide>
+
+                <swiper-slide class="w-60 pt-20">
+                  <div onclick="window.location.href=' detail-player.html'"
+                    class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                    <div class="relative flex justify-center items-center">
+                      <img src="assets/images/player-6.png" alt="Player"
+                        class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      <!-- <div
+                      class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                      10th
+                    </div> -->
+                    </div>
+                    <div class="mt-[4rem] p-4 text-center">
+                      <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                        Christian Natanael Alvaro
+                      </h3>
+                      <p class="text-sm font-medium text-red-500">
+                        ⚽️ 6 GOALS
+                      </p>
+                      <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                        <img src="assets/images/flag-6.png" class="w-7 h-7 object-cover" alt="" srcset="" />
+                        <div class="text-sm text-gray-500 line-clamp-1">
+                          Kosong Dua Ewako
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </swiper-slide>
+              </swiper-container>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <section class="py-20 lg:py-32 px-4 bg-slate-950">
+    <div class="container flex flex-col gap-24">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-8">
+        <div class="flex flex-col gap-5 col-span-2">
+          <img src="./assets/images/logo.svg" class="w-16 dark:hidden" alt="" />
+          <div class="flex flex-col gap-2">
+            <div class="text-xl text-white">Tentang DURAVA</div>
+            <div class="text-md text-slate-400">
+              Durava adalah aplikasi berbasis web yang berfokus pada pembinaan
+              atlet dengan menyimpan data history pemain, team, dan event
+              secara lengkap. Data Durava dibuat dan dipelihara dengan
+              kolaborasi admin, para Coach team, dan Event Organizer.
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400">
+            <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M1.25 4.20215C1.25 3.53911 1.51339 2.90322 1.98223 2.43438C2.45107 1.96554 3.08696 1.70215 3.75 1.70215H4.89333C5.61 1.70215 6.235 2.19048 6.40917 2.88548L7.33 6.57131C7.40462 6.86965 7.38955 7.18336 7.28667 7.47317C7.18379 7.76297 6.99769 8.01597 6.75167 8.20048L5.67417 9.00881C5.56167 9.09298 5.5375 9.21631 5.56917 9.30215C6.03948 10.5812 6.78216 11.7427 7.74579 12.7064C8.70941 13.67 9.87096 14.4127 11.15 14.883C11.2358 14.9146 11.3583 14.8905 11.4433 14.778L12.2517 13.7005C12.4362 13.4545 12.6892 13.2684 12.979 13.1655C13.2688 13.0626 13.5825 13.0475 13.8808 13.1221L17.5667 14.043C18.2617 14.2171 18.75 14.8421 18.75 15.5596V16.7021C18.75 17.3652 18.4866 18.0011 18.0178 18.4699C17.5489 18.9388 16.913 19.2021 16.25 19.2021H14.375C7.12667 19.2021 1.25 13.3255 1.25 6.07715V4.20215Z"
+                fill="#94A3B8" />
+            </svg>
+
+            <div class="text-md">0812 9000 0000</div>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400">
+            <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M3 4.45215C2.46957 4.45215 1.96086 4.66286 1.58579 5.03793C1.21071 5.41301 1 5.92172 1 6.45215V7.61315L9.441 11.8341C9.61456 11.9209 9.80595 11.9661 10 11.9661C10.194 11.9661 10.3854 11.9209 10.559 11.8341L19 7.61415V6.45215C19 5.92172 18.7893 5.41301 18.4142 5.03793C18.0391 4.66286 17.5304 4.45215 17 4.45215H3Z"
+                fill="#94A3B8" />
+              <path
+                d="M19 9.29102L11.23 13.176C10.8481 13.367 10.427 13.4664 10 13.4664C9.57301 13.4664 9.1519 13.367 8.77 13.176L1 9.29102V14.452C1 14.9824 1.21071 15.4912 1.58579 15.8662C1.96086 16.2413 2.46957 16.452 3 16.452H17C17.5304 16.452 18.0391 16.2413 18.4142 15.8662C18.7893 15.4912 19 14.9824 19 14.452V9.29102Z"
+                fill="#94A3B8" />
+            </svg>
+
+            <div class="text-md">informasi@durava.id</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-8 col-span-2">
+          <div class="text-xl text-white">Berita Terbaru</div>
+          <div class="grid grid-cols-1 gap-5">
+            <div class="flex gap-6 cursor-pointer">
+              <img src="./assets/images/news-2.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-3 mt-2">
+                  <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                  <div class="p-[3px] rounded-full bg-white"></div>
+                  <div class="text-slate-200 text-xs md:text-sm">
+                    10 Jan 2025
+                  </div>
+                </div>
+                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                  Supporting koni, disorda, askot, afk dalam pelaksanaan liga
+                  aafi jakarta 3 musim 2025
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-6 cursor-pointer">
+              <img src="./assets/images/news-3.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+              <div class="flex flex-col gap-4 mt-2">
+                <div class="flex items-center gap-3">
+                  <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                  <div class="p-[3px] rounded-full bg-white"></div>
+                  <div class="text-slate-200 text-xs md:text-sm">
+                    10 Jan 2025
+                  </div>
+                </div>
+                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                  Efek Pembinaan Sepak Bola Indonesia
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-6 cursor-pointer">
+              <img src="./assets/images/news-4.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+              <div class="flex flex-col gap-4 mt-2">
+                <div class="flex items-center gap-3">
+                  <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                  <div class="p-[3px] rounded-full bg-white"></div>
+                  <div class="text-slate-200 text-xs md:text-sm">
+                    10 Jan 2025
+                  </div>
+                </div>
+                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                  Tak ada yang Tangguh team kuda hitam terus melaju
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-8 col-span-2">
+          <div class="text-lg text-white">Links</div>
+          <div class="grid grid-cols-2 gap-4">
+            <a href="index.html" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Home</a>
+            <a href="event.html" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Event</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Team</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Player</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">News</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Gallery</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-6 px-4 bg-slate-950 border-t border-slate-800">
+    <div class="container flex items-center justify-center">
+      <p class="text-slate-500 text-sm dark:text-slate-300">
+        Durava © 2025. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+  <script src="assets/js/script.js"></script>
+
+  <!-- tabs js -->
+  <script src="https://unpkg.com/@material-tailwind/html@latest/scripts/tabs.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+
+  <!-- material tailwind -->
+  <script src="https://cdn.jsdelivr.net/npm/@material-tailwind/html@1.0.6/dist/material-tailwind.min.js"></script>
+</body>
+
+</html>

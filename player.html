@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Durava | Liga Anak Indonesia</title>
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles/style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#EC1C24",
+            secondary: "#EC1C24",
+          },
+        },
+        container: {
+          // you can configure the container to be centered
+          center: true,
+
+          // or have default horizontal padding
+          // padding: "4rem",
+
+          // default breakpoints but with 40px removed
+          screens: {
+            sm: "600px",
+            md: "728px",
+            lg: "984px",
+            xl: "1240px",
+            "2xl": "1240px",
+          },
+        },
+        extend: {
+          fontFamily: {
+            sans: ["Space Grotesk", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .client {
+      box-shadow: -1px 40px 57px -6px rgba(245, 192, 132, 0.39);
+      -webkit-box-shadow: -1px 40px 57px -6px rgba(245, 192, 132, 0.39);
+      -moz-box-shadow: -1px 40px 57px -6px rgba(245, 192, 132, 0.39);
+    }
+
+    .navbar {
+      @media screen and (max-width: 1023px) {
+        top: 5rem;
+        padding: 24px;
+        margin-left: -20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition duration-300 ease-in-out">
+  <!-- Navbar -->
+  <section class="flex w-full justify-center justify-center px-4 h-auto fixed z-40">
+    <nav
+      class="container py-2 md:py-4 pl-8 pr-4 drop-shadow-2xl mx-4 mx-auto mx-4 mt-4 md:mt-8 flex items-center justify-between w-full bg-white bg-white rounded-full">
+      <button id="menu-toggle" class="lg:hidden">
+        <span class="text-3xl">&#9776;</span>
+      </button>
+      <ul id="menu"
+        class="navbar hidden lg:flex gap-4 xl:gap-8 ml-[-2rem] lg:ml-[0rem] rounded-xl text-lg items-center justify-around bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+        <li class="mb-3 lg:mb-0">
+          <a href="index.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">HOME</a>
+        </li>
+        <li class="mb-3 lg:mb-0">
+          <a href="event.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">EVENT</a>
+        </li>
+        <li class="mb-3 lg:mb-0">
+          <a href="team.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">TEAM</a>
+        </li>
+        <li class="mb-3 lg:mb-0">
+          <a href="player.html" class="text-red-500 font-medium md:font-normal text-xl lg:text-base">PLAYER</a>
+        </li>
+        <li class="mb-3 lg:mb-0 block lg:hidden">
+          <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">NEWS</a>
+        </li>
+        <li class="mb-3 lg:mb-0 block lg:hidden">
+          <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">GALLERY</a>
+        </li>
+        <li class="mb-3 lg:mb-0 block lg:hidden">
+          <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">CONTACT</a>
+        </li>
+      </ul>
+
+      <div class="hidden lg:flex flex-[0.2]">
+        <img src="./assets/images/logo.svg" class=" dark:hidden w-24 top-[-15px] absolute" alt="" srcset="" />
+        
+      </div>
+
+      <div id="menu"
+        class="navbar hidden lg:flex gap-4 xl:gap-8 text-lg items-center justify-end bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+        <ul id="menu"
+          class="navbar hidden lg:flex gap-4 xl:gap-8 text-lg items-center justify-center bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+          <li class="mb-3 lg:mb-0">
+            <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">NEWS</a>
+          </li>
+          <li class="mb-3 lg:mb-0">
+            <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">GALLERY</a>
+          </li>
+          <li class="mb-3 lg:mb-0">
+            <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">CONTACT</a>
+          </li>
+        </ul>
+
+        <button
+          class="flex gap-4 items-center text-white py-3 px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-base">
+          <span class="text-white text-sm md:text-base">Login</span>
+        </button>
+      </div>
+      <img src="./assets/images/logo.svg" class="block lg:hidden w-8 object-cover" alt="" srcset="" />
+    </nav>
+  </section>
+
+  <!-- Heading Section -->
+  <section
+    class="py-16 md:py-32 px-2 md:px-4 relative w-full bg-cover bg-center h-[350px] md:h-[400px] flex items-center justify-center"
+    style="background-image: url('assets/images/background-event.jpeg')">
+    <!-- Overlay untuk efek redup -->
+    <div class="absolute inset-0 bg-black opacity-25"></div>
+    <div class="flex flex-col gap-3 items-center z-10 mt-24">
+      <div class="text-4xl lg:text-5xl text-white font-semibold">Player</div>
+      <div class="text-sm lg:text-base text-white">
+        Juara, Legenda, dan Bintang Baru
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="mt-[-32px] bg-gray-100">
+    <div class="container px-4">
+      <div class="flex items-center justify-center gap-4 container drop-shadow-xl">
+        <div class="relative w-full max-w-xl">
+          <!-- Icon Search -->
+          <div class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M11 4a7 7 0 100 14 7 7 0 000-14zm0 0v2m0 4h.01M21 21l-4.35-4.35" />
+            </svg>
+          </div>
+          <!-- Input Field -->
+          <input type="text" placeholder="Cari player..."
+            class="w-full pl-12 pr-28 py-5 text-lg rounded-full focus:outline-none focus:ring-2 focus:none text-gray-600 placeholder-gray-400" />
+          <!-- Button -->
+          <button
+            class="absolute right-3 top-[12px] lg:top-[9px] flex gap-4 items-center text-white py-3 px-12 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-base">
+            <span class="text-white text-sm md:text-base">Cari</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- list player -->
+  <section class="py-20 lg:py-40 px-4 px-4 bg-gray-100">
+    <div class="container flex flex-col gap-4 lg:gap-8">
+      <div class="flex flex-col items-center justify-center gap-8">
+        <!-- Scrollable Container -->
+        <div
+          class="w-full grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-x-2 md:gap-x-7 gap-y-24 mt-14">
+          <div
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md"
+            onclick="window.location.href=' detail-player.html'">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-1.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-1.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md" onclick="window.location.href=' detail-player.html'">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-2.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-2.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div onclick="window.location.href=' detail-player.html'"
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-3.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-3.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div onclick="window.location.href=' detail-player.html'"
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-3.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-3.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div onclick="window.location.href=' detail-player.html'"
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-4.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-4.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div onclick="window.location.href=' detail-player.html'"
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-5.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-5.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div onclick="window.location.href=' detail-player.html'"
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-6.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-6.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div onclick="window.location.href=' detail-player.html'"
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-1.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-1.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div onclick="window.location.href=' detail-player.html'"
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-7.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-7.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div onclick="window.location.href=' detail-player.html'"
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-8.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-8.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md"
+            onclick="window.location.href=' detail-player.html'">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-1.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-1.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div onclick="window.location.href=' detail-player.html'"
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-2.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-2.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div onclick="window.location.href=' detail-player.html'"
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-3.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-3.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div onclick="window.location.href=' detail-player.html'"
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-3.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-3.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+          <div onclick="window.location.href=' detail-player.html'"
+            class="group relative flex-shrink-0 xl:w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+            <div class="relative flex justify-center items-center">
+              <img src="assets/images/player-4.png" alt="Player"
+                class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+              <div
+                class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                10
+              </div>
+            </div>
+            <div class="mt-[4rem] p-4 text-center">
+              <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                Christian Natanael Alvaro
+              </h3>
+              <p class="text-sm font-medium text-red-500">Keeper</p>
+              <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                <img src="assets/images/flag-4.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                <div class="text-sm text-gray-500 line-clamp-1">
+                  Kosong Dua Ewako
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="flex gap-4 items-center py-3 px-5 hover:bg-red-200 bg-red-100 rounded-full text-nowrap text-base">
+          <span class="text-red-600 text-sm md:text-base">Load More</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <section class="py-20 lg:py-32 px-4 bg-slate-950">
+    <div class="container flex flex-col gap-24">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-8">
+        <div class="flex flex-col gap-5 col-span-2">
+          <img src="./assets/images/logo.svg" class="w-16 dark:hidden" alt="" />
+          <div class="flex flex-col gap-2">
+            <div class="text-xl text-white">Tentang DURAVA</div>
+            <div class="text-md text-slate-400">
+              Durava adalah aplikasi berbasis web yang berfokus pada pembinaan
+              atlet dengan menyimpan data history pemain, team, dan event
+              secara lengkap. Data Durava dibuat dan dipelihara dengan
+              kolaborasi admin, para Coach team, dan Event Organizer.
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400">
+            <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M1.25 4.20215C1.25 3.53911 1.51339 2.90322 1.98223 2.43438C2.45107 1.96554 3.08696 1.70215 3.75 1.70215H4.89333C5.61 1.70215 6.235 2.19048 6.40917 2.88548L7.33 6.57131C7.40462 6.86965 7.38955 7.18336 7.28667 7.47317C7.18379 7.76297 6.99769 8.01597 6.75167 8.20048L5.67417 9.00881C5.56167 9.09298 5.5375 9.21631 5.56917 9.30215C6.03948 10.5812 6.78216 11.7427 7.74579 12.7064C8.70941 13.67 9.87096 14.4127 11.15 14.883C11.2358 14.9146 11.3583 14.8905 11.4433 14.778L12.2517 13.7005C12.4362 13.4545 12.6892 13.2684 12.979 13.1655C13.2688 13.0626 13.5825 13.0475 13.8808 13.1221L17.5667 14.043C18.2617 14.2171 18.75 14.8421 18.75 15.5596V16.7021C18.75 17.3652 18.4866 18.0011 18.0178 18.4699C17.5489 18.9388 16.913 19.2021 16.25 19.2021H14.375C7.12667 19.2021 1.25 13.3255 1.25 6.07715V4.20215Z"
+                fill="#94A3B8" />
+            </svg>
+
+            <div class="text-md">0812 9000 0000</div>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400">
+            <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M3 4.45215C2.46957 4.45215 1.96086 4.66286 1.58579 5.03793C1.21071 5.41301 1 5.92172 1 6.45215V7.61315L9.441 11.8341C9.61456 11.9209 9.80595 11.9661 10 11.9661C10.194 11.9661 10.3854 11.9209 10.559 11.8341L19 7.61415V6.45215C19 5.92172 18.7893 5.41301 18.4142 5.03793C18.0391 4.66286 17.5304 4.45215 17 4.45215H3Z"
+                fill="#94A3B8" />
+              <path
+                d="M19 9.29102L11.23 13.176C10.8481 13.367 10.427 13.4664 10 13.4664C9.57301 13.4664 9.1519 13.367 8.77 13.176L1 9.29102V14.452C1 14.9824 1.21071 15.4912 1.58579 15.8662C1.96086 16.2413 2.46957 16.452 3 16.452H17C17.5304 16.452 18.0391 16.2413 18.4142 15.8662C18.7893 15.4912 19 14.9824 19 14.452V9.29102Z"
+                fill="#94A3B8" />
+            </svg>
+
+            <div class="text-md">informasi@durava.id</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-8 col-span-2">
+          <div class="text-xl text-white">Berita Terbaru</div>
+          <div class="grid grid-cols-1 gap-5">
+            <div class="flex gap-6 cursor-pointer">
+              <img src="./assets/images/news-2.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-3 mt-2">
+                  <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                  <div class="p-[3px] rounded-full bg-white"></div>
+                  <div class="text-slate-200 text-xs md:text-sm">
+                    10 Jan 2025
+                  </div>
+                </div>
+                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                  Supporting koni, disorda, askot, afk dalam pelaksanaan liga
+                  aafi jakarta 3 musim 2025
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-6 cursor-pointer">
+              <img src="./assets/images/news-3.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+              <div class="flex flex-col gap-4 mt-2">
+                <div class="flex items-center gap-3">
+                  <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                  <div class="p-[3px] rounded-full bg-white"></div>
+                  <div class="text-slate-200 text-xs md:text-sm">
+                    10 Jan 2025
+                  </div>
+                </div>
+                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                  Efek Pembinaan Sepak Bola Indonesia
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-6 cursor-pointer">
+              <img src="./assets/images/news-4.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+              <div class="flex flex-col gap-4 mt-2">
+                <div class="flex items-center gap-3">
+                  <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                  <div class="p-[3px] rounded-full bg-white"></div>
+                  <div class="text-slate-200 text-xs md:text-sm">
+                    10 Jan 2025
+                  </div>
+                </div>
+                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                  Tak ada yang Tangguh team kuda hitam terus melaju
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-8 col-span-2">
+          <div class="text-lg text-white">Links</div>
+          <div class="grid grid-cols-2 gap-4">
+            <a href="index.html" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Home</a>
+            <a href="event.html" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Event</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Team</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Player</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">News</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Gallery</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-6 px-4 bg-slate-950 border-t border-slate-800">
+    <div class="container flex items-center justify-center">
+      <p class="text-slate-500 text-sm dark:text-slate-300">
+        Durava © 2025. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+  <script src="assets/js/script.js"></script>
+</body>
+
+</html>

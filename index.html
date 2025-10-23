@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Durava | Liga Anak Indonesia</title>
+  <link rel="icon" type="image/x-icon" href="./assets/images/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles/style.css" />
+  <!-- material tailwind css -->
+  <link href="https://cdn.jsdelivr.net/npm/@material-tailwind/html@1.0.6/dist/material-tailwind.min.css"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#EC1C24",
+            secondary: "#EC1C24",
+          },
+        },
+        container: {
+          // you can configure the container to be centered
+          center: true,
+
+          // or have default horizontal padding
+          // padding: "4rem",
+
+          // default breakpoints but with 40px removed
+          screens: {
+            sm: "600px",
+            md: "728px",
+            lg: "984px",
+            xl: "1240px",
+            "2xl": "1240px",
+          },
+        },
+        extend: {
+          fontFamily: {
+            sans: ["Space Grotesk", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="font-sans bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition duration-300 ease-in-out">
+
+  <!-- Navbar -->
+  <section class="flex w-full justify-center justify-center px-4 h-auto fixed z-40">
+    <nav
+      class="container py-2 md:py-4 pl-8 pr-4 drop-shadow-2xl mx-4 mx-auto mx-4 mt-4 md:mt-8 flex items-center justify-between w-full bg-white bg-white rounded-full">
+      <button id="menu-toggle" class="lg:hidden">
+        <span class="text-3xl">&#9776;</span>
+      </button>
+      <ul id="menu"
+        class="navbar hidden lg:flex gap-4 xl:gap-8 ml-[-2rem] lg:ml-[0rem] rounded-xl text-lg items-center justify-around bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+        <li class="mb-3 lg:mb-0">
+          <a href="index.html" class="text-red-500 font-medium md:font-normal text-xl lg:text-base">HOME</a>
+        </li>
+        <li class="mb-3 lg:mb-0">
+          <a href="event.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">EVENT</a>
+        </li>
+        <li class="mb-3 lg:mb-0">
+          <a href="team.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">TEAM</a>
+        </li>
+        <li class="mb-3 lg:mb-0">
+          <a href="player.html" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">PLAYER</a>
+        </li>
+        <li class="mb-3 lg:mb-0 block lg:hidden">
+          <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">NEWS</a>
+        </li>
+        <li class="mb-3 lg:mb-0 block lg:hidden">
+          <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">GALLERY</a>
+        </li>
+        <li class="mb-3 lg:mb-0 block lg:hidden">
+          <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">CONTACT</a>
+        </li>
+      </ul>
+
+      <div class="hidden lg:flex flex-[0.2]">
+        <img src="./assets/images/logo.svg" class="dark:hidden w-24 top-[-15px] absolute" alt="" srcset="" />
+        
+      </div>
+
+      <div id="menu"
+        class="navbar hidden lg:flex gap-4 xl:gap-8 text-lg items-center justify-end bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+        <ul id="menu"
+          class="navbar hidden lg:flex gap-4 xl:gap-8 text-lg items-center justify-center bg-white dark:bg-slate-950 lg:bg-transparent fixed lg:relative w-full lg:w-auto z-20">
+          <li class="mb-3 lg:mb-0">
+            <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">NEWS</a>
+          </li>
+          <li class="mb-3 lg:mb-0">
+            <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">GALLERY</a>
+          </li>
+          <li class="mb-3 lg:mb-0">
+            <a href="#" class="hover:text-red-500 font-medium md:font-normal text-xl lg:text-base">CONTACT</a>
+          </li>
+        </ul>
+
+        <button
+          class="flex gap-4 items-center text-white py-3 px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-base">
+          <span class="text-white text-sm md:text-base">Login</span>
+        </button>
+      </div>
+      <img src="./assets/images/logo.svg" class="block lg:hidden w-8 object-cover" alt="" srcset="" />
+    </nav>
+  </section>
+
+  <!-- Hero Section -->
+  <section
+    class="py-16 md:py-32 px-2 md:px-4 relative bg-cover bg-center h-[600px] md:h-[850px] flex flex-col items-center justify-center"
+    style="background-image: url('assets/images/background.jpeg')">
+    <div class="relative flex flex-col items-center justify-center h-full text-center text-white">
+      <h1
+        class="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 max-w-sm md:max-w-lg lg:max-w-xl leading-normal lg:leading-[5rem]">
+        LIGA ANAK INDONESIA U-10 Tahun 2025
+      </h1>
+      <p class="text-md md:text-2xl max-w-4xl mt-3 lg:mt-5">
+        Liga Sepakbola Usia Dini Indonesia, 10 - 20 Mei 2025
+      </p>
+
+      <div class="flex items-center gap-4 mt-7">
+        <button
+          class="flex gap-4 items-center text-white py-3 px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-base">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M5.50517 1.51636C5.06093 1.51636 4.62411 1.62959 4.23595 1.84523C3.8407 2.04671 3.50708 2.35127 3.27048 2.72683C3.03046 3.10779 2.89946 3.54727 2.8917 3.99746L2.89159 20.0223L2.8917 20.0353C2.89946 20.4854 3.03046 20.9249 3.27048 21.3059C3.50708 21.6815 3.8407 21.986 4.23595 22.1876C4.62411 22.4031 5.06093 22.5164 5.50517 22.5164C5.95572 22.5164 6.39861 22.3999 6.79087 22.1782C6.79951 22.1734 6.80804 22.1683 6.81647 22.1631L19.7789 14.1459C20.172 13.9478 20.5038 13.646 20.7384 13.2728C20.9804 12.8874 21.1089 12.4415 21.1089 11.9863C21.1089 11.5312 20.9804 11.0853 20.7384 10.6999C20.5036 10.3262 20.1712 10.0242 19.7777 9.82609L6.81434 1.86829C6.8066 1.86354 6.79878 1.85894 6.79087 1.85447C6.39861 1.63283 5.95572 1.51636 5.50517 1.51636Z"
+              fill="white" />
+          </svg>
+          <span class="text-white text-sm md:text-base">Join Event</span>
+        </button>
+        <button
+        onclick="window.location.href='detail-event.html'"
+          class="flex gap-4 items-center text-white py-3 px-5 text-red-500 hover:bg-slate-100 bg-white rounded-full text-nowrap text-base">
+          <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 8H18.5" stroke="#EC1C24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 15L19 8L12 1" stroke="#EC1C24" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          <span class="text-red-500 text-sm md:text-base">Detail Event</span>
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Score Section -->
+  <section class="mt-[-100px] h-54">
+    <div class="container">
+      <div class="px-4 flex">
+        <div class="p-2 lg:p-4 flex items-center gap-4 rounded-3xl bg-white container drop-shadow-xl">
+          <swiper-container class="mySwiper w-full" autoplay-delay="2500" autoplay-disable-on-interaction="false"
+            loop="true" space-between="12" slides-per-view="auto">
+            
+            <swiper-slide class="w-[320px]">
+              <div
+                class="flex flex-col gap-3 p-3 bg-gray-100 border border-transparent hover:bg-white hover:border-red-600 cursor-pointer transition-all duration-200 w-[320px] rounded-3xl flex-shrink-0">
+                <div class="flex flex-col items-center">
+                  <h7 class="font-semibold">Liga Aafi Depok 2 Musim 2025</h7>
+                  <div class="font-normal text-gray-600 text-sm">
+                    Sukapura Sepak Bola Center - 30 Jan 25 14:00
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3">
+                  <div class="flex flex-col gap-3 items-center">
+                    <img src="assets/images/flag-3.png" class="w-12" alt="" srcset="" />
+
+                    <span class="text-center text-secondary line-clamp-2">Kosong Dua Ewako</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-2">
+                    <div class="flex items-center gap-1 py-[1.7px] px-3 bg-red-100 rounded-full">
+                      <div class="p-[3px] rounded-full bg-red-500"></div>
+                      <div class="text-primary">Live</div>
+                    </div>
+
+                    <div class="font-semibold text-2xl">2 - 1</div>
+                    <div class="text-xs text-gray-600">(1) 10:45</div>
+                  </div>
+                  <div class="flex flex-col gap-3 items-center">
+                    <img src="assets/images/flag-4.png" class="w-12" alt="" srcset="" />
+
+                    <span class="text-center text-secondary line-clamp-2">Ganesha FA Purwokerto</span>
+                  </div>
+                </div>
+              </div>
+            </swiper-slide>
+            <swiper-slide class="w-[320px]">
+              <div
+                class="flex flex-col gap-3 p-3 bg-gray-100 border border-transparent hover:bg-white hover:border-red-600 cursor-pointer transition-all duration-200 w-[320px] rounded-3xl flex-shrink-0">
+                <div class="flex flex-col items-center">
+                  <h7 class="font-semibold">Liga Aafi Depok 2 Musim 2025</h7>
+                  <div class="font-normal text-gray-600 text-sm">
+                    Sukapura Sepak Bola Center - 30 Jan 25 14:00
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3">
+                  <div class="flex flex-col gap-3 items-center">
+                    <img src="assets/images/flag-5.png" class="w-12" alt="" srcset="" />
+
+                    <span class="text-center text-secondary line-clamp-2">Kosong Dua Ewako</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-2">
+                    <div class="flex items-center gap-1 py-[1.7px] px-3 bg-red-100 rounded-full">
+                      <div class="p-[3px] rounded-full bg-primary"></div>
+                      <div class="text-primary">Live</div>
+                    </div>
+
+                    <div class="font-semibold text-2xl">2 - 1</div>
+                    <div class="text-xs text-gray-600">(1) 10:45</div>
+                  </div>
+                  <div class="flex flex-col gap-3 items-center">
+                    <img src="assets/images/flag-6.png" class="w-12" alt="" srcset="" />
+
+                    <span class="text-center text-secondary line-clamp-2">Ganesha FA Purwokerto</span>
+                  </div>
+                </div>
+              </div>
+            </swiper-slide>
+            <swiper-slide class="w-[320px]">
+              <div
+                class="flex flex-col gap-3 p-3 bg-gray-100 border border-transparent hover:bg-white hover:border-red-600 cursor-pointer transition-all duration-200 w-[320px] rounded-3xl flex-shrink-0">
+                <div class="flex flex-col items-center">
+                  <h7 class="font-semibold">Liga Aafi Depok 2 Musim 2025</h7>
+                  <div class="font-normal text-gray-600 text-sm">
+                    Sukapura Sepak Bola Center - 30 Jan 25 14:00
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3">
+                  <div class="flex flex-col gap-3 items-center">
+                    <img src="assets/images/flag-7.png" class="w-12" alt="" srcset="" />
+
+                    <span class="text-center text-secondary line-clamp-2">Kosong Dua Ewako</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-2">
+                    <div class="flex items-center gap-1 py-[1.7px] px-3 bg-red-100 rounded-full">
+                      <div class="p-[3px] rounded-full bg-primary"></div>
+                      <div class="text-primary">Live</div>
+                    </div>
+
+                    <div class="font-semibold text-2xl">2 - 1</div>
+                    <div class="text-xs text-gray-600">(1) 10:45</div>
+                  </div>
+                  <div class="flex flex-col gap-3 items-center">
+                    <img src="assets/images/flag-8.png" class="w-12" alt="" srcset="" />
+
+                    <span class="text-center text-secondary line-clamp-2">Ganesha FA Purwokerto</span>
+                  </div>
+                </div>
+              </div>
+            </swiper-slide>
+            <swiper-slide class="w-[320px]">
+              <div
+                class="flex flex-col gap-3 p-3 bg-gray-100 border border-transparent hover:bg-white hover:border-red-600 cursor-pointer transition-all duration-200 w-[320px] rounded-3xl flex-shrink-0">
+                <div class="flex flex-col items-center">
+                  <h7 class="font-semibold">Liga Aafi Depok 2 Musim 2025</h7>
+                  <div class="font-normal text-gray-600 text-sm">
+                    Sukapura Sepak Bola Center - 30 Jan 25 14:00
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3">
+                  <div class="flex flex-col gap-3 items-center">
+                    <img src="assets/images/flag-1.png" class="w-12" alt="" srcset="" />
+
+                    <span class="text-center text-secondary line-clamp-2">Kosong Dua Ewako</span>
+                  </div>
+                  <div class="flex flex-col items-center justify-center gap-2">
+                    <div class="font-semibold text-2xl">2 - 1</div>
+                  </div>
+                  <div class="flex flex-col gap-3 items-center">
+                    <img src="assets/images/flag-2.png" class="w-12" alt="" srcset="" />
+
+                    <span class="text-center text-secondary line-clamp-2">Ganesha FA Purwokerto</span>
+                  </div>
+                </div>
+              </div>
+            </swiper-slide>
+          </swiper-container>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News Section -->
+  <section class="py-20 lg:py-40 px-4 text-center">
+    <div class="container">
+      <div class="flex flex-col gap-12 md:gap-24 items-center">
+        <div class="flex items-center justify-between w-full gap-4">
+          <div class="flex flex-col items-start gap-2">
+            <div class="text-sm text-primary">OUR NEWS</div>
+            <div class="text-2xl md:text-3xl lg:text-5xl font-bold text-start">
+              Sajian berita terhangat
+            </div>
+          </div>
+          <button
+            class="flex gap-4 items-center py-3 px-5 hover:bg-red-200 bg-red-100 rounded-full text-nowrap text-base">
+            <span class="text-red-600 text-sm md:text-base">Lihat Semua</span>
+          </button>
+        </div>
+        <div class="grid md:grid-cols-6 lg:grid-cols-12 gap-8 lg:gap-5 w-full">
+          <div class="col-span-6 lg:col-span-7">
+            <div class="flex flex-col gap-4 w-full cursor-pointer">
+              <div class="relative">
+                <img src="assets/images/news-1.png" class="h-60 lg:h-96 object-cover rounded-xl w-full" alt=""
+                  srcset="" />
+                <button class="text-white py-2 px-4 bg-red-500 rounded-full text-nowrap text-sm absolute top-3 left-3">
+                  Populer
+                </button>
+              </div>
+
+              <div class="flex items-start gap-6">
+                <div class="flex flex-col gap-1 items-start">
+                  <div class="text-3xl md:text-4xl lg:text-5xl font-semibold">
+                    15
+                  </div>
+                  <div class="text-gray-500 text-sm">JAN 25</div>
+                </div>
+                <div class="flex flex-col items-start gap-3">
+                  <h3 class="text-2xl md:text-3xl lg:text-4xl font-semibold line-clamp-2 text-start hover:text-red-600">
+                    Supporting koni, disorda, askot, afk dalam pelaksanaan liga aafi jakarta 3 musim 2025
+                  </h3>
+                  <div class="text-start line-clamp-2 text-gray-500">
+                    Sungguh sangat luar biasa, pelaksanaan liga AAFI Jakarta 3
+                    musim 2025 disupport penuh oleh pemerintah dan induk
+                    organisasi setempat.
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="text-gray-500">23 Likes</div>
+                    <div class="p-[3px] rounded-full bg-gray-500"></div>
+                    <div class="text-gray-500 text-sm lg:text-base">
+                      10 Komentar
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-6 lg:col-span-5">
+            <div class="flex flex-col gap-6 w-full">
+              <div class="flex gap-4 items-start cursor-pointer">
+                <img src="assets/images/news-2.png"
+                  class="w-[100px] h-[100px] lg:h-44 lg:w-44 object-cover rounded-xl transition-all ease-out duration-200"
+                  alt="" srcset="" />
+
+                <div class="flex flex-col items-start justify-start gap-2 md:gap-4">
+                  <div class="flex items-center gap-3">
+                    <div class="text-sm lg:text-base">Sepak Bola</div>
+                    <div class="p-[3px] rounded-full bg-gray-500"></div>
+                    <div class="text-gray-500 text-sm lg:text-base">
+                      10 Jan 2025
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <div
+                      class="line-clamp-1 md:line-clamp-2 hover:text-red-600 text-lg lg:text-2xl font-medium md:font-semibold text-start group-hover:font-semibold transition-all ease-out duration-200">
+                      Efek Pembinaan Sepak Bola Indonesia
+                    </div>
+                    <p class="text-sm text-start line-clamp-2 lg:hidden">
+                      Sungguh sangat luar biasa, pelaksanaan liga AAFI Jakarta
+                      3 musim 2025 disupport penuh oleh pemerintah dan induk
+                      organisasi setempat.
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="text-gray-500 text-sm lg:text-base">
+                      23 Likes
+                    </div>
+                    <div class="p-[3px] rounded-full bg-gray-500"></div>
+                    <div class="text-gray-500 text-sm lg:text-base">
+                      10 Komentar
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start cursor-pointer">
+                <img src="assets/images/news-3.png"
+                  class="w-[100px] h-[100px] lg:h-44 lg:w-44 object-cover rounded-xl transition-all ease-out duration-200"
+                  alt="" srcset="" />
+
+                <div class="flex flex-col items-start justify-start gap-2 md:gap-4">
+                  <div class="flex items-center gap-3">
+                    <div class="text-sm lg:text-base">Sepak Bola</div>
+                    <div class="p-[3px] rounded-full bg-gray-500"></div>
+                    <div class="text-gray-500 text-sm lg:text-base">
+                      10 Jan 2025
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <div
+                      class="line-clamp-1 md:line-clamp-2 hover:text-red-600 text-lg lg:text-2xl font-medium md:font-semibold text-start group-hover:font-semibold transition-all ease-out duration-200">
+                      Tak ada yang Tangguh team kuda hitam terus melaju
+                    </div>
+                    <p class="text-sm text-start line-clamp-2 lg:hidden">
+                      Sungguh sangat luar biasa, pelaksanaan liga AAFI Jakarta
+                      3 musim 2025 disupport penuh oleh pemerintah dan induk
+                      organisasi setempat.
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="text-gray-500 text-sm lg:text-base">
+                      23 Likes
+                    </div>
+                    <div class="p-[3px] rounded-full bg-gray-500"></div>
+                    <div class="text-gray-500 text-sm lg:text-base">
+                      10 Komentar
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start cursor-pointer">
+                <img src="assets/images/news-4.png"
+                  class="w-[100px] h-[100px] lg:h-44 lg:w-44 object-cover rounded-xl transition-all ease-out duration-200"
+                  alt="" srcset="" />
+
+                <div class="flex flex-col items-start justify-start gap-2 md:gap-4">
+                  <div class="flex items-center gap-3">
+                    <div class="text-sm lg:text-base">Sepak Bola</div>
+                    <div class="p-[3px] rounded-full bg-gray-500"></div>
+                    <div class="text-gray-500 text-sm lg:text-base">
+                      10 Jan 2025
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <div
+                      class="line-clamp-1 md:line-clamp-2 text-lg hover:text-red-600 lg:text-2xl font-medium md:font-semibold text-start group-hover:font-semibold transition-all ease-out duration-200">
+                      Kolaborasi Durava dengan GEAS INDONESIA
+                    </div>
+                    <p class="text-sm text-start line-clamp-2 lg:hidden">
+                      Sungguh sangat luar biasa, pelaksanaan liga AAFI Jakarta
+                      3 musim 2025 disupport penuh oleh pemerintah dan induk
+                      organisasi setempat.
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="text-gray-500 text-sm lg:text-base">
+                      23 Likes
+                    </div>
+                    <div class="p-[3px] rounded-full bg-gray-500"></div>
+                    <div class="text-gray-500 text-sm lg:text-base">
+                      10 Komentar
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jadwal Section -->
+  <section class="py-20 lg:py-40 px-4 bg-center bg-cover bg-no-repeat"
+    style="background-image: url('assets/images/background-image-2.jpeg')">
+    <div class="container flex flex-col gap-12 md:gap-24 lg:max-w-4xl">
+      <div class="flex flex-col md:flex-row items-center gap-8 lg:gap-0 justify-between">
+
+        <div class="flex flex-col items-center lg:items-start gap-2">
+          <div class="text-md text-red-500">THE MATCH</div>
+          <div class="text-3xl md:text-4xl lg:text-5xl text-white font-bold text-start">
+            Jadwal Pertandingan
+          </div>
+        </div>
+
+        <!-- tabs control -->
+        <ul class="relative flex flex-wrap px-1.5 py-1.5 list-none rounded-md bg-slate-100" data-tabs="tabs"
+          role="list">
+          <li class="z-30 flex-auto text-center">
+            <a class="z-30 flex items-center justify-center w-full px-4 py-2 text-sm mb-0 transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+              data-tab-target="" role="tab" aria-selected="true" aria-controls="live">
+              Live
+            </a>
+          </li>
+          <li class="z-30 flex-auto text-center">
+            <a class="z-30 flex items-center justify-center w-full px-4 py-2 mb-0 text-sm transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+              data-tab-target="" role="tab" aria-selected="false" aria-controls="schedule">
+              Schedule
+            </a>
+          </li>
+          <li class="z-30 flex-auto text-center">
+            <a class="z-30 flex items-center justify-center w-full px-4 py-2 text-sm mb-0 transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+              data-tab-target="" role="tab" aria-selected="false" aria-controls="result">
+              Result
+            </a>
+          </li>
+        </ul>
+
+      </div>
+
+      <!-- tab content -->
+      <div data-tab-content="">
+        <!-- live -->
+        <div id="live" role="tabpanel">
+          <div class="grid grid-cols-1 gap-12 md:gap-24 justify-items-center items-center">
+            <div class="col-auto lg:col-span-2 flex flex-col bg-white border rounded-3xl w-full">
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-sm md:text-base text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-1.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="flex items-center gap-1 py-[1.7px] px-3 bg-red-100 rounded-full">
+                    <div class="p-[3px] rounded-full bg-primary"></div>
+                    <div class="text-primary text-sm">Live</div>
+                  </div>
+                  <div class="font-semibold text-2xl lg:text-3xl">2 - 1</div>
+                  <div class="text-gray-600 text-sm">(1) 10:45</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-2.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100 bg-slate-50">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-3.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="flex items-center gap-1 py-[1.7px] px-3 bg-red-100 rounded-full">
+                    <div class="p-[3px] rounded-full bg-primary"></div>
+                    <div class="text-primary text-sm">Live</div>
+                  </div>
+                  <div class="font-semibold text-2xl lg:text-3xl">2 - 1</div>
+                  <div class="text-gray-600 text-sm">(1) 10:45</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-4.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-5.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="flex items-center gap-1 py-[1.7px] px-3 bg-red-100 rounded-full">
+                    <div class="p-[3px] rounded-full bg-primary"></div>
+                    <div class="text-primary text-sm">Live</div>
+                  </div>
+                  <div class="font-semibold text-2xl lg:text-3xl">2 - 1</div>
+                  <div class="text-gray-600 text-sm">(1) 10:45</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-4.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100 bg-slate-50">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-7.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="flex items-center gap-1 py-[1.7px] px-3 bg-red-100 rounded-full">
+                    <div class="p-[3px] rounded-full bg-primary"></div>
+                    <div class="text-primary text-sm">Live</div>
+                  </div>
+                  <div class="font-semibold text-2xl lg:text-3xl">2 - 1</div>
+                  <div class="text-gray-600 text-sm">(1) 10:45</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-8.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-9.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="flex items-center gap-1 py-[1.7px] px-3 bg-red-100 rounded-full">
+                    <div class="p-[3px] rounded-full bg-primary"></div>
+                    <div class="text-primary text-sm">Live</div>
+                  </div>
+                  <div class="font-semibold text-2xl lg:text-3xl">2 - 1</div>
+                  <div class="text-gray-600 text-sm">(1) 10:45</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-10.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+            </div>
+            <button
+              class="flex gap-4 items-center py-3 px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-base">
+              <span class="text-white text-sm md:text-base">Lihat Semua</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- schedule -->
+        <div class="hidden opacity-0" id="schedule" role="tabpanel">
+          <div class="grid grid-cols-1 gap-12 md:gap-24 justify-items-center items-center">
+            <div class="col-auto lg:col-span-2 flex flex-col bg-white border rounded-3xl w-full">
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-sm md:text-base text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-1.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="font-semibold text-2xl lg:text-3xl">VS</div>
+                  <div class="text-gray-600 text-sm">1 Jan 25 10:00</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-2.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100 bg-slate-50">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-3.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="font-semibold text-2xl lg:text-3xl">VS</div>
+                  <div class="text-gray-600 text-sm">1 Jan 25 10:00</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-4.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-5.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="font-semibold text-2xl lg:text-3xl">VS</div>
+                  <div class="text-gray-600 text-sm">1 Jan 25 10:00</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-4.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100 bg-slate-50">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-7.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="font-semibold text-2xl lg:text-3xl">VS</div>
+                  <div class="text-gray-600 text-sm">1 Jan 25 10:00</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-8.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-9.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="font-semibold text-2xl lg:text-3xl">VS</div>
+                  <div class="text-gray-600 text-sm">1 Jan 25 10:00</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-10.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+            </div>
+            <button
+              class="flex gap-4 items-center py-3 px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-base">
+              <span class="text-white text-sm md:text-base">Lihat Semua</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- result -->
+        <div class="hidden opacity-0" id="result" role="tabpanel">
+          <div class="grid grid-cols-1 gap-12 md:gap-24 justify-items-center items-center">
+            <div class="col-auto lg:col-span-2 flex flex-col bg-white border rounded-3xl w-full">
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-sm md:text-base text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-1.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="font-semibold text-2xl lg:text-3xl">2 - 4</div>
+                  <div class="text-gray-600 text-sm">1 Jan 25 10:00</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-2.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100 bg-slate-50">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-3.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="font-semibold text-2xl lg:text-3xl">2 - 4</div>
+                  <div class="text-gray-600 text-sm">1 Jan 25 10:00</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-4.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-5.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="font-semibold text-2xl lg:text-3xl">2 - 4</div>
+                  <div class="text-gray-600 text-sm">1 Jan 25 10:00</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-4.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100 bg-slate-50">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-7.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="font-semibold text-2xl lg:text-3xl">2 - 4</div>
+                  <div class="text-gray-600 text-sm">1 Jan 25 10:00</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-8.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+              <!-- item card -->
+              <div class="flex justify-center items-center md:gap-6 py-6 border-b border-slate-100">
+                <div class="flex flex-col flex-col-reverse md:flex-row items-center justify-end gap-2 w-1/3">
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Kosong Dua Ewako
+                  </span>
+                  <img src="assets/images/flag-9.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 1" />
+                </div>
+                <div class="flex flex-col items-center flex-shrink-0 w-24 gap-2">
+                  <div class="font-semibold text-2xl lg:text-3xl">2 - 4</div>
+                  <div class="text-gray-600 text-sm">1 Jan 25 10:00</div>
+                </div>
+                <div class="flex flex flex-col md:flex-row items-center justify-start gap-2 w-1/3">
+                  <img src="assets/images/flag-10.png" class="w-12 h-12 md:w-16 md:h-16" alt="Logo Tim 2" />
+                  <span
+                    class="truncate text-center cursor-pointer hover:text-red-600 hover:font-medium w-[100px] md:w-auto">
+                    Akademi Sepak Bola Larangan
+                  </span>
+                </div>
+              </div>
+            </div>
+            <button
+              class="flex gap-4 items-center py-3 px-5 hover:bg-red-600 bg-red-500 rounded-full text-nowrap text-base">
+              <span class="text-white text-sm md:text-base">Lihat Semua</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Player Section -->
+  <section class="py-20 lg:py-40 px-4">
+    <div class="container flex flex-col">
+      <div class="flex flex-col lg:flex-row items-center justify-center">
+        <div class="flex flex-col gap-12 md:gap-20 w-full justify-center items-center">
+
+          <div class="flex flex-col justify-center items-center">
+            <div class="text-md text-red-500">THE PLAYERS</div>
+            <div class="text-3xl md:text-4xl lg:text-5xl font-bold text-center">
+              Juara, Legenda, dan Bintang Baru
+            </div>
+          </div>
+
+          <!-- tabs control -->
+          <ul class="relative flex flex-wrap px-1.5 py-1.5 list-none rounded-md bg-slate-100" data-tabs="tabs-player"
+            role="tabpanel">
+            <li class="z-30 flex-auto text-center">
+              <a class="z-30 flex items-center justify-center w-full px-4 py-2 text-sm mb-0 transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+                data-tab-target="" role="tab" aria-selected="true" aria-controls="new">
+                New Add
+              </a>
+            </li>
+            <li class="z-30 flex-auto text-center">
+              <a class="z-30 flex items-center justify-center w-full px-4 py-2 mb-0 text-sm transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+                data-tab-target="" role="tab" aria-selected="false" aria-controls="transfer">
+                Transfer
+              </a>
+            </li>
+            <li class="z-30 flex-auto text-center">
+              <a class="z-30 flex items-center justify-center w-full px-4 py-2 text-sm mb-0 transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+                data-tab-target="" role="tab" aria-selected="false" aria-controls="birthday">
+                Birthday
+              </a>
+            </li>
+          </ul>
+
+          <div data-tab-content="" class="w-full">
+            <!-- New -->
+            <div id="new" role="tabpanel" class="flex justify-center items-center container overflow-auto">
+              <div class="relative w-full">
+                <swiper-container class="mySwiper w-full" space-between="12" free-mode="true" slides-per-view="auto">
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-1.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                        <!-- <div
+                        class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                        10th
+                      </div> -->
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                          <img src="assets/images/flag-1.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                          <div class="text-sm text-gray-500 line-clamp-1">
+                            Kosong Dua Ewako
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-2.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                        <!-- <div
+                          class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                          10th
+                        </div> -->
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                          <img src="assets/images/flag-2.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                          <div class="text-sm text-gray-500 line-clamp-1">
+                            Kosong Dua Ewako
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+  
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-3.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                        <!-- <div
+                        class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                        10th
+                      </div> -->
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                          <img src="assets/images/flag-3.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                          <div class="text-sm text-gray-500 line-clamp-1">
+                            Kosong Dua Ewako
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-4.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                        <!-- <div
+                        class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                        10th
+                      </div> -->
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                          <img src="assets/images/flag-4.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                          <div class="text-sm text-gray-500 line-clamp-1">
+                            Kosong Dua Ewako
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-5.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                        <!-- <div
+                        class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                        10th
+                      </div> -->
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                          <img src="assets/images/flag-5.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                          <div class="text-sm text-gray-500 line-clamp-1">
+                            Kosong Dua Ewako
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-6.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                        <!-- <div
+                        class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                        10th
+                      </div> -->
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                          <img src="assets/images/flag-6.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                          <div class="text-sm text-gray-500 line-clamp-1">
+                            Kosong Dua Ewako
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+                </swiper-container>
+              </div>
+            </div>
+
+            <!-- Transfer -->
+            <div class="hidden opacity-0 flex justify-center items-center container overflow-auto" id="transfer" role="tabpanel">
+              <div class="relative w-full">
+                <swiper-container class="mySwiper w-full" space-between="12" free-mode="true" slides-per-view="auto">
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-70 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-1.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex flex-col items-center justify-center gap-2">
+                          <div class="flex gap-2 items-center justify-center mt-4">
+                            <img src="assets/images/flag-1.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                            <div class="text-sm text-gray-500 line-clamp-1">
+                              Kosong Dua Ewako
+                            </div>
+                          </div>
+                          <svg width="20" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.3349 0.680437C10.1244 0.733577 9.94047 0.887657 9.84603 1.08998L9.79001 1.20998L9.78479 6.3997L9.77955 11.5894L8.35479 10.1672C7.48979 9.30374 6.89857 8.7286 6.85001 8.70336C6.56603 8.55566 6.25601 8.60482 6.01649 8.8355C5.88221 8.96482 5.81357 9.1278 5.81249 9.31992C5.81149 9.49852 5.83871 9.60124 5.91883 9.72116C6.01273 9.86172 10.0761 13.9091 10.1705 13.9561C10.3074 14.0243 10.4808 14.049 10.6245 14.0207C10.693 14.0072 10.7852 13.9782 10.8295 13.9561C10.9239 13.9091 14.9873 9.86172 15.0812 9.72116C15.1601 9.60308 15.187 9.50084 15.1871 9.31958C15.1871 9.1983 15.1766 9.14606 15.1326 9.04958C14.9585 8.66806 14.4811 8.5073 14.13 8.71204C14.086 8.73772 13.4155 9.39352 12.64 10.1694L11.23 11.5801L11.22 6.39504L11.21 1.20998L11.1535 1.08778C11.0419 0.846277 10.8081 0.685377 10.5458 0.669637C10.4711 0.665157 10.3762 0.670017 10.3349 0.680437ZM5.69945 17.9272C5.32277 18.0083 5.07165 18.4066 5.16013 18.7825C5.22269 19.0483 5.44375 19.2648 5.70837 19.3196C5.77815 19.334 7.29887 19.3389 10.56 19.3353L15.31 19.33L15.43 19.274C15.7183 19.1394 15.8842 18.8569 15.8526 18.5542C15.8193 18.2359 15.583 17.9788 15.2713 17.9217C15.0942 17.8893 5.85087 17.8945 5.69945 17.9272Z" fill="black"/>
+                            </svg>
+                            <div class="flex gap-2 items-center justify-center">
+                              <img src="assets/images/flag-2.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                              <div class="flex flex-col">
+                                <div class="text-sm text-gray-500 line-clamp-1">
+                                  Kosong Tiga Ewako
+                                </div>
+                                <div class="text-xs text-gray-500 line-clamp-1">
+                                  Transfer Date: 10 Jan 2025
+                                </div>
+                              </div>
+                              
+                            </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-70 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-2.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex flex-col items-center justify-center gap-2">
+                          <div class="flex gap-2 items-center justify-center mt-4">
+                            <img src="assets/images/flag-1.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                            <div class="text-sm text-gray-500 line-clamp-1">
+                              Kosong Dua Ewako
+                            </div>
+                          </div>
+                          <svg width="20" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.3349 0.680437C10.1244 0.733577 9.94047 0.887657 9.84603 1.08998L9.79001 1.20998L9.78479 6.3997L9.77955 11.5894L8.35479 10.1672C7.48979 9.30374 6.89857 8.7286 6.85001 8.70336C6.56603 8.55566 6.25601 8.60482 6.01649 8.8355C5.88221 8.96482 5.81357 9.1278 5.81249 9.31992C5.81149 9.49852 5.83871 9.60124 5.91883 9.72116C6.01273 9.86172 10.0761 13.9091 10.1705 13.9561C10.3074 14.0243 10.4808 14.049 10.6245 14.0207C10.693 14.0072 10.7852 13.9782 10.8295 13.9561C10.9239 13.9091 14.9873 9.86172 15.0812 9.72116C15.1601 9.60308 15.187 9.50084 15.1871 9.31958C15.1871 9.1983 15.1766 9.14606 15.1326 9.04958C14.9585 8.66806 14.4811 8.5073 14.13 8.71204C14.086 8.73772 13.4155 9.39352 12.64 10.1694L11.23 11.5801L11.22 6.39504L11.21 1.20998L11.1535 1.08778C11.0419 0.846277 10.8081 0.685377 10.5458 0.669637C10.4711 0.665157 10.3762 0.670017 10.3349 0.680437ZM5.69945 17.9272C5.32277 18.0083 5.07165 18.4066 5.16013 18.7825C5.22269 19.0483 5.44375 19.2648 5.70837 19.3196C5.77815 19.334 7.29887 19.3389 10.56 19.3353L15.31 19.33L15.43 19.274C15.7183 19.1394 15.8842 18.8569 15.8526 18.5542C15.8193 18.2359 15.583 17.9788 15.2713 17.9217C15.0942 17.8893 5.85087 17.8945 5.69945 17.9272Z" fill="black"/>
+                            </svg>
+                            <div class="flex gap-2 items-center justify-center">
+                              <img src="assets/images/flag-2.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                              <div class="flex flex-col">
+                                <div class="text-sm text-gray-500 line-clamp-1">
+                                  Kosong Tiga Ewako
+                                </div>
+                                <div class="text-xs text-gray-500 line-clamp-1">
+                                  Transfer Date: 10 Jan 2025
+                                </div>
+                              </div>
+                              
+                            </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+  
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-70 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-3.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex flex-col items-center justify-center gap-2">
+                          <div class="flex gap-2 items-center justify-center mt-4">
+                            <img src="assets/images/flag-1.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                            <div class="text-sm text-gray-500 line-clamp-1">
+                              Kosong Dua Ewako
+                            </div>
+                          </div>
+                          <svg width="20" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.3349 0.680437C10.1244 0.733577 9.94047 0.887657 9.84603 1.08998L9.79001 1.20998L9.78479 6.3997L9.77955 11.5894L8.35479 10.1672C7.48979 9.30374 6.89857 8.7286 6.85001 8.70336C6.56603 8.55566 6.25601 8.60482 6.01649 8.8355C5.88221 8.96482 5.81357 9.1278 5.81249 9.31992C5.81149 9.49852 5.83871 9.60124 5.91883 9.72116C6.01273 9.86172 10.0761 13.9091 10.1705 13.9561C10.3074 14.0243 10.4808 14.049 10.6245 14.0207C10.693 14.0072 10.7852 13.9782 10.8295 13.9561C10.9239 13.9091 14.9873 9.86172 15.0812 9.72116C15.1601 9.60308 15.187 9.50084 15.1871 9.31958C15.1871 9.1983 15.1766 9.14606 15.1326 9.04958C14.9585 8.66806 14.4811 8.5073 14.13 8.71204C14.086 8.73772 13.4155 9.39352 12.64 10.1694L11.23 11.5801L11.22 6.39504L11.21 1.20998L11.1535 1.08778C11.0419 0.846277 10.8081 0.685377 10.5458 0.669637C10.4711 0.665157 10.3762 0.670017 10.3349 0.680437ZM5.69945 17.9272C5.32277 18.0083 5.07165 18.4066 5.16013 18.7825C5.22269 19.0483 5.44375 19.2648 5.70837 19.3196C5.77815 19.334 7.29887 19.3389 10.56 19.3353L15.31 19.33L15.43 19.274C15.7183 19.1394 15.8842 18.8569 15.8526 18.5542C15.8193 18.2359 15.583 17.9788 15.2713 17.9217C15.0942 17.8893 5.85087 17.8945 5.69945 17.9272Z" fill="black"/>
+                            </svg>
+                            <div class="flex gap-2 items-center justify-center">
+                              <img src="assets/images/flag-2.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                              <div class="flex flex-col">
+                                <div class="text-sm text-gray-500 line-clamp-1">
+                                  Kosong Tiga Ewako
+                                </div>
+                                <div class="text-xs text-gray-500 line-clamp-1">
+                                  Transfer Date: 10 Jan 2025
+                                </div>
+                              </div>
+                              
+                            </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-70 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-4.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex flex-col items-center justify-center gap-2">
+                          <div class="flex gap-2 items-center justify-center mt-4">
+                            <img src="assets/images/flag-1.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                            <div class="text-sm text-gray-500 line-clamp-1">
+                              Kosong Dua Ewako
+                            </div>
+                          </div>
+                          <svg width="20" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.3349 0.680437C10.1244 0.733577 9.94047 0.887657 9.84603 1.08998L9.79001 1.20998L9.78479 6.3997L9.77955 11.5894L8.35479 10.1672C7.48979 9.30374 6.89857 8.7286 6.85001 8.70336C6.56603 8.55566 6.25601 8.60482 6.01649 8.8355C5.88221 8.96482 5.81357 9.1278 5.81249 9.31992C5.81149 9.49852 5.83871 9.60124 5.91883 9.72116C6.01273 9.86172 10.0761 13.9091 10.1705 13.9561C10.3074 14.0243 10.4808 14.049 10.6245 14.0207C10.693 14.0072 10.7852 13.9782 10.8295 13.9561C10.9239 13.9091 14.9873 9.86172 15.0812 9.72116C15.1601 9.60308 15.187 9.50084 15.1871 9.31958C15.1871 9.1983 15.1766 9.14606 15.1326 9.04958C14.9585 8.66806 14.4811 8.5073 14.13 8.71204C14.086 8.73772 13.4155 9.39352 12.64 10.1694L11.23 11.5801L11.22 6.39504L11.21 1.20998L11.1535 1.08778C11.0419 0.846277 10.8081 0.685377 10.5458 0.669637C10.4711 0.665157 10.3762 0.670017 10.3349 0.680437ZM5.69945 17.9272C5.32277 18.0083 5.07165 18.4066 5.16013 18.7825C5.22269 19.0483 5.44375 19.2648 5.70837 19.3196C5.77815 19.334 7.29887 19.3389 10.56 19.3353L15.31 19.33L15.43 19.274C15.7183 19.1394 15.8842 18.8569 15.8526 18.5542C15.8193 18.2359 15.583 17.9788 15.2713 17.9217C15.0942 17.8893 5.85087 17.8945 5.69945 17.9272Z" fill="black"/>
+                            </svg>
+                            <div class="flex gap-2 items-center justify-center">
+                              <img src="assets/images/flag-2.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                              <div class="flex flex-col">
+                                <div class="text-sm text-gray-500 line-clamp-1">
+                                  Kosong Tiga Ewako
+                                </div>
+                                <div class="text-xs text-gray-500 line-clamp-1">
+                                  Transfer Date: 10 Jan 2025
+                                </div>
+                              </div>
+                              
+                            </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-70 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-5.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex flex-col items-center justify-center gap-2">
+                          <div class="flex gap-2 items-center justify-center mt-4">
+                            <img src="assets/images/flag-1.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                            <div class="text-sm text-gray-500 line-clamp-1">
+                              Kosong Dua Ewako
+                            </div>
+                          </div>
+                          <svg width="20" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.3349 0.680437C10.1244 0.733577 9.94047 0.887657 9.84603 1.08998L9.79001 1.20998L9.78479 6.3997L9.77955 11.5894L8.35479 10.1672C7.48979 9.30374 6.89857 8.7286 6.85001 8.70336C6.56603 8.55566 6.25601 8.60482 6.01649 8.8355C5.88221 8.96482 5.81357 9.1278 5.81249 9.31992C5.81149 9.49852 5.83871 9.60124 5.91883 9.72116C6.01273 9.86172 10.0761 13.9091 10.1705 13.9561C10.3074 14.0243 10.4808 14.049 10.6245 14.0207C10.693 14.0072 10.7852 13.9782 10.8295 13.9561C10.9239 13.9091 14.9873 9.86172 15.0812 9.72116C15.1601 9.60308 15.187 9.50084 15.1871 9.31958C15.1871 9.1983 15.1766 9.14606 15.1326 9.04958C14.9585 8.66806 14.4811 8.5073 14.13 8.71204C14.086 8.73772 13.4155 9.39352 12.64 10.1694L11.23 11.5801L11.22 6.39504L11.21 1.20998L11.1535 1.08778C11.0419 0.846277 10.8081 0.685377 10.5458 0.669637C10.4711 0.665157 10.3762 0.670017 10.3349 0.680437ZM5.69945 17.9272C5.32277 18.0083 5.07165 18.4066 5.16013 18.7825C5.22269 19.0483 5.44375 19.2648 5.70837 19.3196C5.77815 19.334 7.29887 19.3389 10.56 19.3353L15.31 19.33L15.43 19.274C15.7183 19.1394 15.8842 18.8569 15.8526 18.5542C15.8193 18.2359 15.583 17.9788 15.2713 17.9217C15.0942 17.8893 5.85087 17.8945 5.69945 17.9272Z" fill="black"/>
+                            </svg>
+                            <div class="flex gap-2 items-center justify-center">
+                              <img src="assets/images/flag-2.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                              <div class="flex flex-col">
+                                <div class="text-sm text-gray-500 line-clamp-1">
+                                  Kosong Tiga Ewako
+                                </div>
+                                <div class="text-xs text-gray-500 line-clamp-1">
+                                  Transfer Date: 10 Jan 2025
+                                </div>
+                              </div>
+                              
+                            </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-70 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-6.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex flex-col items-center justify-center gap-2">
+                          <div class="flex gap-2 items-center justify-center mt-4">
+                            <img src="assets/images/flag-1.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                            <div class="text-sm text-gray-500 line-clamp-1">
+                              Kosong Dua Ewako
+                            </div>
+                          </div>
+                          <svg width="20" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.3349 0.680437C10.1244 0.733577 9.94047 0.887657 9.84603 1.08998L9.79001 1.20998L9.78479 6.3997L9.77955 11.5894L8.35479 10.1672C7.48979 9.30374 6.89857 8.7286 6.85001 8.70336C6.56603 8.55566 6.25601 8.60482 6.01649 8.8355C5.88221 8.96482 5.81357 9.1278 5.81249 9.31992C5.81149 9.49852 5.83871 9.60124 5.91883 9.72116C6.01273 9.86172 10.0761 13.9091 10.1705 13.9561C10.3074 14.0243 10.4808 14.049 10.6245 14.0207C10.693 14.0072 10.7852 13.9782 10.8295 13.9561C10.9239 13.9091 14.9873 9.86172 15.0812 9.72116C15.1601 9.60308 15.187 9.50084 15.1871 9.31958C15.1871 9.1983 15.1766 9.14606 15.1326 9.04958C14.9585 8.66806 14.4811 8.5073 14.13 8.71204C14.086 8.73772 13.4155 9.39352 12.64 10.1694L11.23 11.5801L11.22 6.39504L11.21 1.20998L11.1535 1.08778C11.0419 0.846277 10.8081 0.685377 10.5458 0.669637C10.4711 0.665157 10.3762 0.670017 10.3349 0.680437ZM5.69945 17.9272C5.32277 18.0083 5.07165 18.4066 5.16013 18.7825C5.22269 19.0483 5.44375 19.2648 5.70837 19.3196C5.77815 19.334 7.29887 19.3389 10.56 19.3353L15.31 19.33L15.43 19.274C15.7183 19.1394 15.8842 18.8569 15.8526 18.5542C15.8193 18.2359 15.583 17.9788 15.2713 17.9217C15.0942 17.8893 5.85087 17.8945 5.69945 17.9272Z" fill="black"/>
+                            </svg>
+                            <div class="flex gap-2 items-center justify-center">
+                              <img src="assets/images/flag-2.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                              <div class="flex flex-col">
+                                <div class="text-sm text-gray-500 line-clamp-1">
+                                  Kosong Tiga Ewako
+                                </div>
+                                <div class="text-xs text-gray-500 line-clamp-1">
+                                  Transfer Date: 10 Jan 2025
+                                </div>
+                              </div>
+                              
+                            </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+                </swiper-container>
+              </div>
+            </div>
+
+            <!-- Birthday -->
+            <div class="hidden opacity-0 flex justify-center items-center container overflow-auto" id="birthday" role="tabpanel">
+              <div class="relative w-full">
+                <swiper-container class="mySwiper w-full" space-between="12" free-mode="true" slides-per-view="auto">
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-1.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                        <div
+                        class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                        10th
+                      </div>
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                          <img src="assets/images/flag-1.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                          <div class="text-sm text-gray-500 line-clamp-1">
+                            Kosong Dua Ewako
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-2.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                        <div
+                          class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                          10th
+                        </div>
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                          <img src="assets/images/flag-2.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                          <div class="text-sm text-gray-500 line-clamp-1">
+                            Kosong Dua Ewako
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+  
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-3.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                        <div
+                        class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                        10th
+                      </div>
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                          <img src="assets/images/flag-3.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                          <div class="text-sm text-gray-500 line-clamp-1">
+                            Kosong Dua Ewako
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-4.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                        <div
+                        class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                        10th
+                      </div>
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                          <img src="assets/images/flag-4.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                          <div class="text-sm text-gray-500 line-clamp-1">
+                            Kosong Dua Ewako
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-5.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                        <div
+                        class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                        10th
+                      </div>
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                          <img src="assets/images/flag-5.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                          <div class="text-sm text-gray-500 line-clamp-1">
+                            Kosong Dua Ewako
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+  
+                  <swiper-slide class="w-60 pt-20">
+                    <div onclick="window.location.href='detail-player.html'" 
+                      class="group relative flex-shrink-0 w-60 h-48 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                      <div class="relative flex justify-center items-center">
+                        <img src="assets/images/player-6.png" alt="Player"
+                          class="w-36 h-36 absolute -top-20 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                        <div
+                        class="w-12 h-12 border-2 border-white text-sm flex items-center justify-center rounded-full bg-red-500 absolute top-8 text-white">
+                        10th
+                      </div>
+                      </div>
+                      <div class="mt-[4rem] p-4 text-center">
+                        <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                          Christian Natanael Alvaro
+                        </h3>
+                        <p class="text-sm font-medium text-red-500">Keeper</p>
+                        <div class="flex gap-2 items-center justify-center mt-4 mb-2">
+                          <img src="assets/images/flag-6.png" class="w-5 h-5 object-cover" alt="" srcset="" />
+                          <div class="text-sm text-gray-500 line-clamp-1">
+                            Kosong Dua Ewako
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </swiper-slide>
+                </swiper-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex">
+            <button
+              class="flex gap-4 items-center py-3 px-5 hover:bg-red-200 bg-red-100 rounded-full text-nowrap text-base">
+              <span class="text-red-600 text-sm md:text-base">Lihat Semua</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teams Section -->
+  <section class="py-20 lg:py-40 px-4 bg-gray-100">
+    <div class="container flex flex-col">
+      <div class="flex flex-col lg:flex-row items-center justify-center">
+
+
+        <div class="flex flex-col gap-12 md:gap-20 w-full justify-center items-center">
+
+          <div class="flex flex-col justify-center items-center">
+            <div class="text-md text-red-500">THE TEAMS</div>
+            <div class="text-3xl md:text-4xl lg:text-5xl font-bold text-center">
+              Ikuti Perjalanan Tim Favorit Anda
+            </div>
+          </div>
+
+          <!-- tabs control -->
+          <ul class="relative flex flex-wrap px-1.5 py-1.5 list-none rounded-md bg-slate-200" data-tabs="tabs-team"
+            role="tabpanel">
+            <li class="z-30 flex-auto text-center">
+              <a class="z-30 flex items-center justify-center w-full px-4 py-2 text-sm mb-0 transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+                data-tab-target="" role="tab" aria-selected="true" aria-controls="recent-winner">
+                Recent Winner
+              </a>
+            </li>
+            <li class="z-30 flex-auto text-center">
+              <a class="z-30 flex items-center justify-center w-full px-4 py-2 mb-0 text-sm transition-all ease-in-out border-0 rounded-md cursor-pointer text-slate-600 bg-inherit"
+                data-tab-target="" role="tab" aria-selected="false" aria-controls="new-add">
+                New Add
+              </a>
+            </li>
+          </ul>
+          
+          <div class="flex justify-center items-center container">
+            <!-- Scrollable Container -->
+            <div class="relative w-full">
+
+              <swiper-container class="mySwiper w-full" space-between="12" free-mode="true" slides-per-view="auto">
+                <swiper-slide class="w-60 pt-4">
+                  <a href="detail-team.html"
+                    class="group relative flex flex-col flex-shrink-0 w-60 p-4 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                    <div
+                      class="absolute px-4 custom-badge -right-[1px] -top-3 bg-green-500 text-white p-[3.5px] text-sm font-medium">
+                      Open
+                    </div>
+                    <div class="flex justify-center items-center">
+                      <img src="assets/images/flag-1.png" alt="Player"
+                        class="w-24 h-24 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                    </div>
+                    <div class="pt-4 text-center">
+                      <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                        Kosong Dua Ewako
+                      </h3>
+                      <div class="flex gap-2 items-center justify-center mb-2">
+                        <div class="text-sm text-gray-500 line-clamp-1">
+                          Pra Liga Aafi 2025 Balikpapan U9
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </swiper-slide>
+                <swiper-slide class="w-60 pt-4">
+                  <a href="detail-team.html"
+                    class="group relative flex flex-col flex-shrink-0 w-60 p-4 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                    <div class="flex justify-center items-center">
+                      <img src="assets/images/flag-2.png" alt="Player"
+                        class="w-24 h-24 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                    </div>
+                    <div class="pt-4 text-center">
+                      <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                        Kosong Dua Ewako
+                      </h3>
+                      <div class="flex gap-2 items-center justify-center mb-2">
+                        <div class="text-sm text-gray-500 line-clamp-1">
+                          Pra Liga Aafi 2025 Balikpapan U9
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </swiper-slide>
+                <swiper-slide class="w-60 pt-4">
+                  <a href="detail-team.html"
+                    class="group relative flex flex-col flex-shrink-0 w-60 p-4 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                    <div
+                      class="absolute px-4 custom-badge -right-[1px] -top-3 bg-green-500 text-white p-[3.5px] text-sm font-medium">
+                      Open
+                    </div>
+                    <div class="flex justify-center items-center">
+                      <img src="assets/images/flag-3.png" alt="Player"
+                        class="w-24 h-24 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                    </div>
+                    <div class="pt-4 text-center">
+                      <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                        Kosong Dua Ewako
+                      </h3>
+                      <div class="flex gap-2 items-center justify-center mb-2">
+                        <div class="text-sm text-gray-500 line-clamp-1">
+                          Pra Liga Aafi 2025 Balikpapan U9
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </swiper-slide>
+                <swiper-slide class="w-60 pt-4">
+                  <a href="detail-team.html"
+                    class="group relative flex flex-col flex-shrink-0 w-60 p-4 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                    <div
+                      class="absolute px-4 custom-badge -right-[1px] -top-3 bg-green-500 text-white p-[3.5px] text-sm font-medium">
+                      Open
+                    </div>
+                    <div class="flex justify-center items-center">
+                      <img src="assets/images/flag-4.png" alt="Player"
+                        class="w-24 h-24 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                    </div>
+                    <div class="pt-4 text-center">
+                      <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                        Kosong Dua Ewako
+                      </h3>
+                      <div class="flex gap-2 items-center justify-center mb-2">
+                        <div class="text-sm text-gray-500 line-clamp-1">
+                          Pra Liga Aafi 2025 Balikpapan U9
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </swiper-slide>
+                <swiper-slide class="w-60 pt-4">
+                  <a href="detail-team.html"
+                    class="group relative flex flex-col flex-shrink-0 w-60 p-4 bg-white rounded-xl overflow-visible border-[1px] border-gray-200 hover:border-red-500 transition-all cursor-pointer hover:drop-shadow-md">
+                    <div
+                      class="absolute px-4 custom-badge -right-[1px] -top-3 bg-green-500 text-white p-[3.5px] text-sm font-medium">
+                      Open
+                    </div>
+                    <div class="flex justify-center items-center">
+                      <img src="assets/images/flag-5.png" alt="Player"
+                        class="w-24 h-24 rounded-full border-4 border-transparent group-hover:border-white transition-all" />
+                    </div>
+                    <div class="pt-4 text-center">
+                      <h3 class="text-base font-medium text-gray-800 line-clamp-1">
+                        Kosong Dua Ewako
+                      </h3>
+                      <div class="flex gap-2 items-center justify-center mb-2">
+                        <div class="text-sm text-gray-500 line-clamp-1">
+                          Pra Liga Aafi 2025 Balikpapan U9
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </swiper-slide>
+              </swiper-container>
+            </div>
+          </div>
+
+          <div class="flex">
+            <button
+              class="flex gap-4 items-center py-3 px-5 hover:bg-red-200 bg-red-100 rounded-full text-nowrap text-base">
+              <span class="text-red-600 text-sm md:text-base">Lihat Semua</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 lg:py-40 px-4 bg-cover bg-center bg-no-repeat relative"
+    style="background-image: url('assets/images/background-grass.jpeg')">
+    <!-- <div class="absolute inset-0 bg-black opacity-15"></div> -->
+
+    <div class="container flex flex-col items-center">
+      <!-- Content -->
+      <div
+        class="relative p-10 flex flex-col items-center justify-center max-w-4xl bg-black/20 gap-5 rounded-3xl text-white">
+        <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold">
+          Daftar sekarang
+        </h2>
+        <p class="text-base md:text-lg text-center">
+          Jadilah anggota komunitas daring kami dan dapatkan banyak keuntungan
+          atau acara olahraga mendatang lebih cepat!
+        </p>
+        <a href="#"
+          class="bg-red-500 hover:bg-red-700 text-white text-sm md:text-base font-semibold py-3 px-6 rounded-full">
+          Daftar Sekarang
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer Section -->
+  <section class="py-20 lg:py-32 px-4 bg-slate-950">
+    <div class="container flex flex-col gap-24">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-8">
+        <div class="flex flex-col gap-5 col-span-2">
+          <img src="./assets/images/logo.svg" class="w-16 dark:hidden" alt="" />
+          <div class="flex flex-col gap-2">
+            <div class="text-xl text-white">Tentang DURAVA</div>
+            <div class="text-md text-slate-400">
+              Durava adalah aplikasi berbasis web yang berfokus pada
+              pembinaan atlet dengan menyimpan data history pemain, team, dan
+              event secara lengkap. Data Durava dibuat dan dipelihara dengan
+              kolaborasi admin, para Coach team, dan Event Organizer.
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400">
+            
+            <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M1.25 4.20215C1.25 3.53911 1.51339 2.90322 1.98223 2.43438C2.45107 1.96554 3.08696 1.70215 3.75 1.70215H4.89333C5.61 1.70215 6.235 2.19048 6.40917 2.88548L7.33 6.57131C7.40462 6.86965 7.38955 7.18336 7.28667 7.47317C7.18379 7.76297 6.99769 8.01597 6.75167 8.20048L5.67417 9.00881C5.56167 9.09298 5.5375 9.21631 5.56917 9.30215C6.03948 10.5812 6.78216 11.7427 7.74579 12.7064C8.70941 13.67 9.87096 14.4127 11.15 14.883C11.2358 14.9146 11.3583 14.8905 11.4433 14.778L12.2517 13.7005C12.4362 13.4545 12.6892 13.2684 12.979 13.1655C13.2688 13.0626 13.5825 13.0475 13.8808 13.1221L17.5667 14.043C18.2617 14.2171 18.75 14.8421 18.75 15.5596V16.7021C18.75 17.3652 18.4866 18.0011 18.0178 18.4699C17.5489 18.9388 16.913 19.2021 16.25 19.2021H14.375C7.12667 19.2021 1.25 13.3255 1.25 6.07715V4.20215Z"
+                fill="#94A3B8" />
+            </svg>
+
+            <div class="text-md">0812 9000 0000</div>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400">
+            <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M3 4.45215C2.46957 4.45215 1.96086 4.66286 1.58579 5.03793C1.21071 5.41301 1 5.92172 1 6.45215V7.61315L9.441 11.8341C9.61456 11.9209 9.80595 11.9661 10 11.9661C10.194 11.9661 10.3854 11.9209 10.559 11.8341L19 7.61415V6.45215C19 5.92172 18.7893 5.41301 18.4142 5.03793C18.0391 4.66286 17.5304 4.45215 17 4.45215H3Z"
+                fill="#94A3B8" />
+              <path
+                d="M19 9.29102L11.23 13.176C10.8481 13.367 10.427 13.4664 10 13.4664C9.57301 13.4664 9.1519 13.367 8.77 13.176L1 9.29102V14.452C1 14.9824 1.21071 15.4912 1.58579 15.8662C1.96086 16.2413 2.46957 16.452 3 16.452H17C17.5304 16.452 18.0391 16.2413 18.4142 15.8662C18.7893 15.4912 19 14.9824 19 14.452V9.29102Z"
+                fill="#94A3B8" />
+            </svg>
+
+            <div class="text-md">informasi@durava.id</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-8 col-span-2">
+          <div class="text-xl text-white">Berita Terbaru</div>
+          <div class="grid grid-cols-1 gap-5">
+            <div class="flex gap-6 cursor-pointer">
+              <img src="./assets/images/news-2.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-3 mt-2">
+                  <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                  <div class="p-[3px] rounded-full bg-white"></div>
+                  <div class="text-slate-200 text-xs md:text-sm">
+                    10 Jan 2025
+                  </div>
+                </div>
+                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                  Supporting koni, disorda, askot, afk dalam pelaksanaan liga aafi jakarta 3 musim 2025
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-6 cursor-pointer">
+              <img src="./assets/images/news-3.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+              <div class="flex flex-col gap-4 mt-2">
+                <div class="flex items-center gap-3">
+                  <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                  <div class="p-[3px] rounded-full bg-white"></div>
+                  <div class="text-slate-200 text-xs md:text-sm">
+                    10 Jan 2025
+                  </div>
+                </div>
+                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                  Efek Pembinaan Sepak Bola Indonesia
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-6 cursor-pointer">
+              <img src="./assets/images/news-4.png" class="w-[100px] h-[100px] rounded-lg" alt="" />
+              <div class="flex flex-col gap-4 mt-2">
+                <div class="flex items-center gap-3">
+                  <div class="text-sm md:text-base text-white">Sepak Bola</div>
+                  <div class="p-[3px] rounded-full bg-white"></div>
+                  <div class="text-slate-200 text-xs md:text-sm">
+                    10 Jan 2025
+                  </div>
+                </div>
+                <p class="line-clamp-2 text-sm md:text-base text-slate-400 hover:text-slate-200">
+                  Tak ada yang Tangguh team kuda hitam terus melaju
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-8 col-span-2">
+          <div class="text-lg text-white">Links</div>
+          <div class="grid grid-cols-2 gap-4">
+            <a href="index.html" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Home</a>
+            <a href="event.html" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Event</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Team</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Player</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">News</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Gallery</a>
+            <a href="#" class="text-sm md:text-base text-slate-400 hover:text-slate-200">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-6 px-4 bg-slate-950 border-t border-slate-800">
+    <div class="container flex items-center justify-center">
+      <p class="text-slate-500 text-sm dark:text-slate-300">
+        Durava © 2025. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+  <script src="assets/js/script.js"></script>
+  
+  <!-- tabs js -->
+  <script src="https://unpkg.com/@material-tailwind/html@latest/scripts/tabs.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+
+  <!-- material tailwind -->
+  <script src="https://cdn.jsdelivr.net/npm/@material-tailwind/html@1.0.6/dist/material-tailwind.min.js"></script>
+
+  
+
+</body>
+
+</html>
